@@ -1,0 +1,1979 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!--
+Copyright 2025 Wavefunction, Inc. 
+All Rights Reserved
+-->
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selected Research Articles Utilizing Spartan Software</title>
+
+<script>
+
+//==========================
+
+introToCitationString = "Please cite <span class='spartan'>Spartan’24</span> (and SSPD v.7) as:";
+
+citationString = "Spartan’24 v1.3.1, <b>2025</b>, Wavefunction, Inc., Irvine, CA; https://www.wavefun.com/spartan";
+
+//==========================
+
+const subjects = [
+	'Geometry / Energy / QSAR',			// 1
+	'Thermochemistry / T1 Recipe',			// 2
+	'Conformation',					// 3
+	'Synthesis / Transition States / Reactions',	// 4
+	'Graphical Models',				// 5
+	'Excited States / UV-Vis',			// 6
+	'NMR / Structure Assignments',			// 7
+	'pK Values / Acidities',			// 8
+	'Machine Learning'				// 9
+];
+//==========================
+
+const articles = [
+
+"Bo Qin, Alex Szyperek, and Martin Tomanik*",						// Author(s)
+	"Total Synthesis of the Nominal Structure of (+)-Talaromyolide D",		// Title (NOTE: superscripts and subscripts must be added HTML-style)
+	"J. Am. Chem. Soc.",								// Journal
+	"2025",										// Year
+	"147, 34, 31221–31227",								// Volume and Page Information
+	"https://doi.org/10.1021/jacs.5c10325",						// URL for Digital Object Identifier
+	"Open Access",									// Text on button for access to PDF
+	"https://pubs.acs.org/doi/pdf/10.1021/jacs.5c10325?ref=article_openPDF",	// URL for access to PDF
+	"",										// Any comments to be shown at the end
+	"1,3,9",									// Subjects covered (see number key above)
+
+"Muhammad Qasid, Maleah A. Pfeiffer, Cameron J. Jeffries, Lauren F. Hornbrook, Gordon H. Purser, and Angus A. Lamar*",
+	"Organocatalytic Halogenation of Indazoles and Pyrazoles with N-Halosuccinimides Enhanced by Gallocyanine as Halogen-Transfer Agent",
+	"J. Org. Chem.",
+	"2025",
+	"reference ASAP",
+	"https://doi.org/10.1021/acs.joc.5c01711",
+	"",
+	"",
+	"",
+	"1,2,5",
+
+"Wim Buijs",
+	"A Molecular Modeling Case Study on the Thermodynamic Partition of DIPNs Derived from Naphthalene and C3-Sources Using Non-Shape-Selective Acid Catalysts",
+	"Molecules",
+	"2025",
+	"30, 3606",
+	"https://doi.org/10.3390/molecules30173606",
+	"Open Access",
+	"https://www.mdpi.com/1420-3049/30/17/3606/pdf?version=1756903696",
+	"",
+	"1,3,9",
+
+"Samantha J. Kruse, Tori Z. Forbes, and Leonard R. MacGillivray*",
+	"Effects of Ionizing Radiation on Halogen-Bonded Dipyridyl-Naphthalenediimide Cocrystals",
+	"Cryst. Growth Des.",
+	"2025",
+	"25, 13, 4968–4973",
+	"https://doi.org/10.1021/acs.cgd.5c00441",
+	"Open Access",	"https://pubs.acs.org/doi/pdf/10.1021/acs.cgd.5c00441",	"",
+	"1,5",
+"Thomas Hehre, Philip E. Klunzinger, Bernard J. Deppmeier, William Sean Ohlinger, and Warren J Hehre*",
+	"Practical Machine Learning Strategies 4: Using Neural Networks to Replicate Proton and <sup>13</sup>C NMR Chemical Shifts Obtained from &omega;B97X-D/6-31G* Density Functional Calculations",
+	"J. Org. Chem.",
+	"2025",
+	"90, 32, 11478-11485",
+	"https://pubs.acs.org/doi/10.1021/acs.joc.5c00927",
+	"",	"",
+	"Wavefunction Article",
+	"7,9",
+"Tevhide Ayça Yıldız, Ibrahim Deneme, and Hakan Usta*",
+	"Achieving Extreme Solubility and Green Solvent-Processed Organic Field-Effect Transistors: A Viable Asymmetric Functionalization of [1]Benzothieno[3,2-b][1] benzothiophenes",
+	"ACS Appl. Mater. Interfaces",
+	"2025",
+	"17, 35, 49720–49736",
+	"https://doi.org/10.1021/acsami.5c12618",
+	"Open Access",	"https://pubs.acs.org/doi/pdf/10.1021/acsami.5c12618?ref=article_openPDF",	"",
+	"1,5,6",
+"Lucas Silva Franco, Marina Amaral Alves, Carlos Mauricio R. Sant’Anna, Isadora Tairinne de Sena Bastos, Regina Cely Rodrigues Barroso, Fanny Nascimento Costa, Fabio Furlan Ferreira, Carlos A. M. Fraga, Eliezer J. Barreiro, Lídia Moreira Lima, Daniel A. Rodrigues*, and Pedro de Sena M. Pinheiro*",
+	"Exploring the Conformational Effects of N- and C-Methylation of N-Acylhydrazones",
+	"ACS Omega",
+	"2025",
+	"10, 17, 17993–18004",
+	"https://doi.org/10.1021/acsomega.5c01289",
+	"Open Access",	"https://pubs.acs.org/doi/pdf/10.1021/acsomega.5c01289",
+	"",
+	"3",
+"Muhammadiqboli Musozoda, Richard A. O’Brien, Zachary J. Metott, Raychell A. Jerdo, Christopher M. Butch, Matthias Zeller, Gregory R. Boyce*, Patrick C. Hillesheim*, and Arsalan Mirjafari*",
+	"Lipid-Inspired Low Melting Ionic Liquids via Synergistic Cyclopropanation and Branching of Terpenoids",
+	"ACS Mater. Au",
+	"2025",
+	"5, 5, 878–885",
+	"https://doi.org/10.1021/acsmaterialsau.5c00089",
+	"Open Access",
+	"https://pubs.acs.org/doi/pdf/10.1021/acsmaterialsau.5c00089?ref=article_openPDF",
+	"",
+	"1,3,5",
+"Noah M. Bartfield, Brandon W. Alexander, and Seth B. Herzon",
+	"Total Synthesis of Chartelline C",
+	"J. Am. Chem. Soc.",
+	"2025",
+	"147 (28) , 24921-24931",
+	"https://doi.org/10.1021/jacs.5c07148",
+	"",
+	"",	"",
+	"4,7",
+"Kanji Niwa, David A. Delgadillo, Danielle A. Yee, Chuhang Luo, Flora Fan, Kunal K. Jha, Hosea M. Nelson, and Yi Tang*",
+	"Genome Mining of Fungal Aza-Polycyclic Natural Products Derived from Arginine-Containing Cyclodipeptides",
+	"J. Nat. Prod.",
+	"2025",
+	"88, 1506-1513",
+	"https://pubs.acs.org/doi/10.1021/acs.jnatprod.5c00455",	"Available Online",
+	"https://pubs.acs.org/doi/pdf/10.1021/acs.jnatprod.5c00455?ref=article_openPDF",	"",
+	"3,7",
+"Philip Klunzinger, Thomas Hehre, Bernard Deppmeier, William Ohlinger, and Warren Hehre*",
+	"Practical Machine Learning Strategies. 2. Accurate Prediction of &omega;B97X-V/6-311+G(2df,2p), &omega;B97M-V/6-311+G(2df,2p) and &omega;B97M(2)/6-311+G(2df,2p) Energies From Neural Networks Trained From &omega;B97X-D/6-31G* Equilibrium Geometries and Energies",
+	"J. Comp. Chem.",
+	"2025",
+	"46(13), 70129",
+	"https://doi.org/10.1002/jcc.70129",	"",
+	"",	"Wavefunction Article",
+	"1,9",
+"David Profous, Michal Kriegelstein, Petr Jurečka, and Petr Cankař*",
+	"Application of <sup>19</sup>F NMR Spectroscopy for Determining the Absolute Configuration of α-Chiral Amines and Secondary Alcohols Using Trifluoromethylbenzoimidazolylbenzoic Acid",
+	"J. Org. Chem.",
+	"2025",
+	"90, 28, 9867–9884",
+	"https://doi.org/10.1021/acs.joc.5c00879",
+	"Open Access",
+	"https://pubs.acs.org/doi/pdf/10.1021/acs.joc.5c00879?ref=article_openPDF",	"",
+	"3",
+"Benjamin N. Frandsen, Lauri Franzon, Melissa Meder, Dominika Pasik, Emelda Ahongshangbam, Netta Vinkvist, Nanna Myllys, Siddharth Iyer, Matti P. Rissanen, Mikael Ehn, and Theo C. Kurtén*",
+	"Detailed Investigation of 2,3-Dimethyl-2-butene Ozonolysis-Derived Hydroxyl, Peroxy, and Alkoxy Radical Chemistry",
+	"ACS Earth Space Chem.",
+	"2025",
+	"9, 6, 1322–1337",
+	"https://doi.org/10.1021/acsearthspacechem.4c00355",
+	"Open Access",
+	"https://pubs.acs.org/doi/pdf/10.1021/acsearthspacechem.4c00355?ref=article_openPDF",	"",
+	"1,3",
+"Clare McNeill, Marija Scheuren, Joseph Cooper, Sophia Bellia, Muhammadiqboli Musozoda, Janayah N. Tolbert, Matthias Zeller, Arsalan Mirjafari*, and Patrick C. Hillesheim*",
+	"Mapping the Crystallographic Landscape of Antivitamin Ionic Liquids: Structural Blueprints for Novel Architectures",
+	"Cryst. Growth Des.",
+	"2025",
+	"25, 11, 3968–3979",
+	"https://doi.org/10.1021/acs.cgd.5c00378",
+	"Open Access",
+	"https://pubs.acs.org/doi/pdf/10.1021/acs.cgd.5c00378?ref=article_openPDF",	"",
+	"1,3",
+"Hochul Woo and Adam J. Matzger*,",
+	"Competitive Guest Binding in a Metal–Organic Framework with Coordinatively Unsaturated Metals",
+	"ACS Materials Lett.",
+	"2025",
+	"7, 2, 450–456",
+	"https://doi.org/10.1021/acsmaterialslett.4c02250",
+	"",
+	"", 	"",
+	"1,5",
+"Sung Kwon, Jacob Stamm, and  Marcos Dantus*",
+	"Ultrafast Dynamics and Rearrangement of the EUV Photoacid Generator Phenyl Triflate",
+	"J. Phys. Chem. Lett.",
+	"2025",
+	"16, 13, 3397–3401",
+	"https://doi.org/10.1021/acs.jpclett.4c03621",
+	"Open Access",
+	"https://pubs.acs.org/doi/pdf/10.1021/acs.jpclett.4c03621?ref=article_openPDF",	"",
+	"1,2,4",
+"Anton Möllerke and Stefan Schulz*",
+	"Curvisetone—A Male-Specific Tricyclic nor-Diterpenoid from the Springtail <i>Sinella curviseta</i>",
+	"J. Nat. Prod.",
+	"2025",
+	"88, 3, 857–861",
+	"https://doi.org/10.1021/acs.jnatprod.4c01432",
+	"Open Access",
+	"https://pubs.acs.org/doi/pdf/10.1021/acs.jnatprod.4c01432?ref=article_openPDF",	"",
+	"3",
+"Lucas Silva Franco, Marina Amaral Alves, Carlos Mauricio R. Sant’Anna, Isadora Tairinne de Sena Bastos, Regina Cely Rodrigues Barroso, Fanny Nascimento Costa, Fabio Furlan Ferreira, Carlos A. M. Fraga, Eliezer J. Barreiro, Lídia Moreira Lima, Daniel A. Rodrigues*, and Pedro de Sena M. Pinheiro*",
+	"Exploring the Conformational Effects of N- and C-Methylation of N-Acylhydrazones",
+	"ACS Omega",
+	"2025",
+	"10, 17, 17993–18004",
+	"https://pubs.acs.org/doi/10.1021/acsomega.5c01289",
+	"Open Access",
+	"https://pubs.acs.org/doi/epdf/10.1021/acsomega.5c01289",	"",
+	"1,2",
+"Bailey A. Bell, Josephine M. Anderson, Scott R. Rajski, and Tim S. Bugni*",
+	"Ion Mobility-Coupled Mass Spectrometry for Metallophore Detection",
+	"J. Nat. Prod.",
+	"2025",
+	"88, 2, 306–313",
+	"https://doi.org/10.1021/acs.jnatprod.4c00911",
+	"",
+	"",	"",
+	"1,3",
+"Jun-Yeong Yoon, Jongseong Park, Kihyun Lee, Orein F. Jafter, Myeongjin Jang, Jinwoo Cheon, Kwanpyo Kim*, and Dominik Lungerich*",
+	"Understanding Electron Beam-Induced Chemical Polymerization Processes of Small Organic Molecules Using Operando Liquid-Phase Transmission Electron Microscopy",
+	"ACS Nano",
+	"2025",
+	"19, 10889–10901",	"https://doi.org/10.1021/acsnano.4c15470",
+	"",
+	"",	"",
+	"5",
+"Thomas Hehre, Philip Klunzinger, Bernard Deppmeier, William Ohlinger, and Warren Hehre*,",
+	"Accurate Prediction of &omega;B97X-D/6-31G* Equilibrium Geometries from a Neural Net Starting from Merck Molecular Force Field (MMFF) Molecular Mechanics Geometries",
+	"J. Chem. Info. Mod.",
+	"2025",
+	"65, 5, 2314-2321",
+	"https://doi.org/10.1021/acs.jcim.4c01898",
+	"",
+	"",	"Wavefunction Article",
+	"1,3,9",
+"Takuya Okada*, Kenta Eguchi, Fumiaki Hasegawa, Mir Mohd Ikhlaq, Takahiro Yoshikawa, and Naoki Toyooka",
+	"Construction of <i>trans</i>-2,6-Disubstituted Piperidine Skeleton and Its Application to the Total Synthesis of (&dash;)-Myrtine and <i>trans</i>-Piperidine-Type Poison-Frog Alkaloids",
+	"J. Org. Chem.",
+	"2025",
+	"90, 7, 2749–2759",
+	"https://doi.org/10.1021/acs.joc.4c02976",
+	"",
+	"",	"",
+	"1,4",
+"Melissa Meder*, Frans Graeffe, Yuanyuan Luo, Jingyi Luo, Siddharth Iyer, Rashid Valiev, Runlong Cai, Matti Rissanen, Theo Kurtén, Jonathan G. Varelas, Franz M. Geiger, Regan J. Thomson, and Mikael Ehn*",
+	"Selective Deuteration Reveals the Importance of Multiple Branching Pathways in &alpha;-Pinene Autoxidation",
+	"J. Am. Chem. Soc.",
+	"2025",
+	"147, 14131-14138",
+	"https://doi.org/10.1021/jacs.4c14462",
+	"Open Access",
+	"https://pubs.acs.org/doi/epdf/10.1021/jacs.4c14462",
+	"",	"3",
+"Shu-Rong Chen, Yang-Chen Chang, Yi Chen, Yih-Fung Chen, Yu-Chi Lin, Cheng-chau Chiu, and Yuan-Bin Cheng*",
+	"Discovery of Zoanthamine Alkaloids from <i>Zoanthus vietnamensis</i> with Antioxidant and Neuroprotective Activities",
+	"J. Org. Chem.",
+	"2025",
+	"90, 14, 5019-5035",
+	"https://doi.org/10.1021/acs.joc.5c00280",
+	"Open Access",
+	"https://pubs.acs.org/doi/epdf/10.1021/acs.joc.5c00280?ref=article_openPDF",	"",
+	"7",
+"Dan Chen, Florent Rouvier, Robert Keyzers, Marie-Lise Bourguet-Kondracki, Jean Michel Brunel, Melissa M. Cadelis, and Brent R. Copp*",
+	"Ohauamines A–D, Structurally Unprecedented Tricyclic Depsi-tripeptides from the New Zealand Ascidian <i>Pycnoclavella kottae</i>",
+	"J. Nat. Prod.",
+	"2025",
+	"88, 3, 871-876",
+	"https://doi.org/10.1021/acs.jnatprod.5c00033",
+	"",
+	"",	"",
+	"7",
+"Thomas Hehre, Philip E. Klunzinger, Bernard Deppmeier, William Ohlinger, and Warren Hehre*",
+	"Practical Machine Learning Strategies I. Correcting MMFF Molecular Mechanics Model to More Accurately Provide Conformational Energy Differences in Flexible Organic Molecules",
+	"J. Comp. Chem.",
+	"2025",
+	"46(1), 70016",
+	"https://doi.org/10.1002/jcc.70016",
+	"",
+	"",	"Wavefunction Article",
+	"3,7,9",
+"Lluis Bosch, Anna M. Costa, and Juame Vilarrasa*",
+	"Relative Stability and Basicity of Enamines from Aminocatalysts",
+	"Eur. J. Org. Chem.",
+	"2025",
+	"28(3), 1075",
+	"https://doi.org/10.1002/ejoc.202401075",
+	"Open Access",
+	"https://chemistry-europe.onlinelibrary.wiley.com/doi/epdf/10.1002/ejoc.202401075",	"",
+	"4",
+"Chinthaka M. Udamulle Gedara, Ashutosh Shrivastava, Ziyuan Ma, Prabhath L. Gamage, Chandima Bulumulla, Dushanthi S. Dissanayake, Md Muktadir Talukder, Mihaela C. Stefan, and Michael C. Biewer*",
+	"Comparative Evaluation of Pyrrole Fused Donor Moieties: 1H-Indole and Pyrrolo[2,3-<i>b</i>] Pyridine in Benzothiadiazole-Based D–A–D Type Conjugated Small Molecules for Organic Field-Effect Transistors",
+	"ACS Omega",
+	"2025",
+	"10, 12, 12357-12365",
+	"https://doi.org/10.1021/acsomega.4c11362",
+	"Open Access",
+	"https://pubs.acs.org/doi/10.1021/acsomega.4c11362",	"",
+	"3,5",
+"Keshavarz, M.H.",
+	"Modeling the Performance of Energetic Materials",
+	"In: Roy, K., Banerjee, A. (eds) Materials Informatics III. Challenges and Advances in Computational Chemistry and Physics",
+	"2025",
+	"Vol 41, Springer Cham",
+	"https://doi.org/10.1007/978-3-031-78724-9_11",
+	"",
+	"",	"",
+	"1,2",
+"Mariachiara Bianco, Ilario Losito*, Giovanni Ventura, Beniamino Leoni, Onofrio Davide Palmitessa, Massimiliano Renna, Pietro Santamaria, Cosima Damiana Calvano, and Tommaso R.I. Cataldi",
+	"Gas-Phase Fragmentation of Coenzyme Q<sub>10</sub> Radical Anion Generated by APCI: A Study by High/Low-Resolution Tandem/Sequential Mass Spectrometry",
+	"J. Am. Soc. Mass Spectrom.",
+	"2025",
+	"36, 2, 318–328",
+	"https://doi.org/10.1021/jasms.4c00399",
+	"",
+	"",	"",
+	"1",
+"Fatemeh Haghighi, Luke T. Jesikiewicz, Corrinne E. Stahl, Jordan Nafie, Amanda Ortega-Vega, Peng Liu*, and Kay M. Brummond*",
+	"Stereo-Differentiating Asymmetric Rh(I)-Catalyzed Pauson–Khand Reaction: A DFT-Informed Approach to Thapsigargin Stereoisomers",
+	"J. Am Chem. Soc.",
+	"2025",
+	"147, 498-509",
+	"https://doi.org/10.1021/jacs.4c11661",	"Open Access",
+	"https://pubs.acs.org/doi/epdf/10.1021/jacs.4c11661?ref=article_openPDF",	"",
+	"4,7",
+"Caio A. Leal, Jose Walkimar de M. Carneiro, and Rodolfo G. Fiorot*",
+	"Mechanistic Insights into the Efficiency of Formaldehyde-Based Compounds and Glyoxal as H<sub>2</sub>S Scavengers",
+	"Ind. Eng. Chem. Res.",
+	"2024",
+	"63, 16051-16060",
+	"https://doi.org/10.1021/acs.iecr.4c01180",
+	"Open Access",
+	"https://pubs.acs.org/doi/epdf/10.1021/acs.iecr.4c01180",	"",
+	"3",
+"Benita Barton,* Cedric W McCleland,* Mino R Caira,* Muhammad-Ameen Adam, and Eric C Hosten",
+	"Host-Guest Complexations of a Diastereoisomeric Mixture of <i>cis</i>-and <i>trans</i>-1,4-Bis(diphenylhydroxymethyl)cyclohexane in Pyridine and Methylpyridine Solutions: Significant Inclusion Selectivities and an Uncommon Host Conformation",
+	"Cryst. Growth Des.",
+	"2024",
+	"24, 8528-8543",
+	"https://doi.org/10.1021/acs.cgd.4c01041",
+	"Open Access",
+	"https://pubs.acs.org/doi/epdf/10.1021/acs.cgd.4c01041?ref=article_openPDF",
+	"",
+	"3,7",
+"Manuel Rangel-Grimaldo, Cody E. Earp, Huzefa A. Raja, Jared S. Wood, Lina Mardiana, Kin Lok Ho, Alexandra Longcake, R. Thomas Williamson, Lukáš Palatinus, Michael J. Hall, Michael R. Probert, and Nicholas H. Oberlies*",
+	"Wheldone Revisited: Structure Revision Via DFT-GIAO Chemical Shift Calculations, 1,1-HD-ADEQUATE NMR Spectroscopy, and X-ray Crystallography Studies",
+	"J. Nat. Prod.",
+	"2024",
+	"87, 2095-2100",
+	"https://doi.org/10.1021/acs.jnatprod.4c00649",
+	"Open Access",
+	"https://pubs.acs.org/doi/epdf/10.1021/acs.jnatprod.4c00649",	"",
+	"3,7",
+"Novriyandi Hanif*, Berlian Safriana Nuraulia, William Sean Ohlinger, Trianda Ayuning Tyas, Henny Dwi Yanti, Fabians Faisal Dinelsa, Dudi Tohir, Andi Setiawan, Anggia Murni, and Junichi Tanaka",
+	"Stereochemical assignment of varicosenone, a merosteroid flexible side chain, from the Indonesian sea slug Phyllidia varicosa using NMR and DFT-based NMR calculations",
+	"J. Appl. Pharm. Sci.",
+	"2024",
+	"14(05), 240-244",
+	"https://dx.doi.org/10.7324/JAPS.2024.172377", 	"Open Access",
+	"https://japsonline.com/admin/php/uploads/4231_pdf.pdf",	"Includes Wavefunction Author(s)",
+	"3,7",
+"Yong Beom Cho, Jun Gu Kim, Jae Sang Han, Beom Kyun An, Dongho Lee, Mi Kyeong Lee, and Bang Yeon Hwang*",	"LC-HRMS/MS-Guided Isolation of Unusual Diarylheptanoids from the Rhizomes of <i>Alpinia officinarum</i>",
+	"ACS Omega",
+	"2024",
+	"9, 46, 46484–46491",
+	"https://doi.org/10.1021/acsomega.4c07987",
+	"Open Access",
+	"https://pubs.acs.org/doi/pdf/10.1021/acsomega.4c07987?ref=article_openPDF",	"",
+	"3",
+"Jongseong Park, Sol Lee, Orein Francis Jafter, Jinwoo Cheon, and Dominik Lungerich*",
+	"Electron beam-induced demetallation of Fe, Co, Ni, Cu, Zn, Pd, and Pt metalloporphyrins: Insights in e-beam chemistry and metal cluster formations",
+	"Phys. Chem. Chem. Phys.",
+	"2024",
+	"26, 8051–8061",
+	"https://doi.org/10.1039/D3CP05848D",
+	"Available Online",
+	"https://pubs.rsc.org/en/content/articlepdf/2024/cp/d3cp05848d",	"",
+	"1",
+"Brandon W. Alexander, Noah M. Bartfield, Vaani Gupta, Brandon Q. Mercado, Mark Del Campo, and Seth B. Herzon*",
+	"An oxidative photocyclization approach to the synthesis of <i>Securiflustra securifrons</i> alkaloids",
+	"Science",
+	"2024",
+	"383, 849-854",
+	"https://doi.org/10.1126/science.adl6163",
+	"",
+	"",	"",
+	"4,7",
+"Douglas Sweeney, Alexander Bogdanov, Alexander B. Chase, Gabriel Castro-Falcón, Alma Trinidad-Javier, Samira Dahesh, Victor Nizet, and Paul R. Jensen*",
+	"Pattern-Based Genome Mining Guides Discovery of the Antibiotic Indanopyrrole A from a Marine Streptomycete",
+	"J. Nat. Prod.",
+	"2024",
+	"87, 2768-2778",
+	"https://doi.org/10.1021/acs.jnatprod.4c00934",
+	"Open Access",
+	"https://pubs.acs.org/doi/pdf/10.1021/acs.jnatprod.4c00934?ref=article_openPDF",	"",
+	"1,3",
+"Toyese Oyegoke*, Adnan Aliyu, Maryann I. Uzochuwu, and Yahweh Hassa",
+	"Enhancing hydrogen sulphide removal efficiency: A DFT study on selected functionalized graphene-based materials",
+	"Carbon Trends",
+	"2024",
+	"15, 100362",
+	"https://doi.org/10.1016/j.cartre.2024.100362",
+	"Open Access",
+	"https://www.sciencedirect.com/science/article/pii/S2667056924000439?via%3Dihub",	"",
+	"1",
+"Wyatt R. Swift-Ramirez, Lindsay A. Whalen, Lia K. Thompson, Kaylee E. Shoemaker, Aris V. Rubio, and Gregory A. Weiss*",
+	"Catalyst-Free, Three-Component Synthesis of Amidinomaleimides",
+	"J. Org. Chem.",
+	"2024",
+	"89, 18, 13756–13761",
+	"https://doi.org/10.1021/acs.joc.4c01485",
+	"Open Access",
+	"https://pubs.acs.org/doi/pdf/10.1021/acs.joc.4c01485?ref=article_openPDF",	"",
+	"1,2,4",
+"Toyese Oyegoke*, Chidiebere Millicent Igwebuike, and Ademola Oyegoke",
+	"Unraveling the influence of biomaterial’s functional groups in Cd biosorption: a density functional theory calculation",
+	"Pure Appl. Chem.",
+	"2024",
+	"96, 3, 399-412",
+	"https://doi.org/10.1515/pac-2023-1103",
+	"",
+	"",  	"",
+	"1",
+
+"Robert J. Meier* and Paul R. Rablen",
+	"Group Contribution Revisited: The Enthalpy of Formation of Organic Compounds with “Chemical Accuracy” Part V",
+	"Appl. Sci.",
+	"2024",
+	"14, 1929",
+	"https://doi.org/10.3390/app14051929",
+	"Open Access",
+	"https://www.mdpi.com/2076-3417/14/5/1929",	"",
+	"1,2,4",
+"Hugo A. Sanchez-Martinez, Juan A. Moran-Pinzon, Esther del Olmo Fernandez, David Lopez Eguiluz, Jose F. Adserias Vistue, Jose L. Lopez-Perez,* and Estela Guerrero De Leon*",
+	"Synergistic Combination of NAPROC-13 and NMR <sup>13</sup>C DFT Calculations: A Powerful Approach for Revising the Structure of Natural Products",
+	"J. Nat. Prod.",
+	"2023",
+	"86, 2252-2261",
+	"https://doi.org/10.1021/acs.jnatprod.3c00437",
+	"Open Access",
+	"https://pubs.acs.org/doi/epdf/10.1021/acs.jnatprod.3c00437?ref=article_openPDF",	"",
+	"3,7",
+"Marina Kinzelmann, David Reger, Vera Warmbrunn, Dominik Lungerich*, Norbert Jux*, and Thomas Drewello*",	"Superhelicenes in the gas phase: experimental and computational evidence of stable radical cation dimers",
+	"Chem. Commun.",
+	"2023",
+	"59, 5882–5885",
+	"https://doi.org/10.1039/D3CC01312J",
+	"",
+	"",	"",
+	"1",
+"Helen Hoelzel, Sol Lee, Konstantin Yu. Amsharov, Norbert Jux, Koji Harano, Eiichi Nakamura, and Dominik Lungerich*",	"Time-resolved imaging and analysis of the electron beam-induced formation of an open-cage metallo-azafullerene",
+	"Nature Chemistry",
+	"2023",
+	"15, 1444–1451",
+	"https://doi.org/10.1038/s41557-023-01261-7",
+	"",
+	"",	"",
+	"1",
+"Uzochukwu M. Ifeoma, Oyegoke Toyese*, Momoh O. Raheem, Isa M. Tijjani, Shuwa M. Suleiman, and Jibril B. El-Yakubu",
+	"Computational insights into deep eutectic solvent design: Modeling interactions and thermodynamic feasibility using choline chloride & glycerol",
+	"Chem. Eng. J. Adv.",
+	"2023",
+	"16, 100564",
+	"https://doi.org/10.1016/j.ceja.2023.100564",
+	"Open Access",
+	"https://www.sciencedirect.com/science/article/pii/S2666821123001217?via%3Dihub",	"",
+	"1,5",
+"Maja Lopandic, Fatima Merza, and John F. Honek*",
+	"Thermodynamic Overview of Bioconjugation Reactions Pertinent to Lysine and Cysteine Peptide and Protein Residues",
+	"Compounds",
+	"2023",
+	"3, 464–503",
+	"https://doi.org/10.3390/compounds3030035",
+	"Open Access",
+	"https://www.mdpi.com/2673-6918/3/3/35",	"",
+	"2",
+"Jing Wu, Kazuki Uchida, Aoto Yoshikawa, Masaru Hashimoto, Mitsuru Kondo, Kenichi Nihei, Mizuki Ishii, Jae-Hoon Choi, Yukihiro Miwa, Chiho Shoda, Deokho Lee, Ayaka Nakai, Toshihide Kurihara, Corina N. D’Alessandro-Gabazza, Masaaki Toda, Taro Yasuma, Esteban C. Gabazza, Hirofumi Hirai, and Hirokazu Kawagishi*",
+	"'Fruiting Liquid' of Mushroom-Forming Fungi, A Novel Source of Bioactive Compounds – Fruiting-Body Inducer and HIF and Axl Inhibitors",
+	"J. Agric. Food Chem.",
+	"2023",
+	"71, 13338-13345",
+	"https://doi.org/10.1021/acs.jafc.3c03633",	"Open Access",
+	"https://pubs.acs.org/doi/epdf/10.1021/acs.jafc.3c03633?ref=article_openPDF",	"",
+	"3,7",
+"Monika Warzecha, Graeme Morris, Andrew J. McLean, Jesus Calvo-Castro*, and Callum J. McHugh*",
+	"Detection of Nitroaromatic and Peroxide-Based Explosives with Amine- and Phosphine-Functionalized Diketopyrrolopyrroles",
+	"ACS Appl. Mater. Interfaces",
+	"2023",
+	"15, 23, 27915–27927",
+	"https://doi.org/10.1021/acsami.3c02714",
+	"Open Access",
+	"https://pubs.acs.org/doi/epdf/10.1021/acsami.3c02714?ref=article_openPDF",
+	"",
+	"1",
+"Otso Peräkylä*, Torsten Berndt, Lauri Franzon, Galib Hasan, Melissa Meder, Rashid R. Valiev, Christopher David Daub, Jonathan G. Varelas, Franz M. Geiger, Regan J. Thomson, Matti Rissanen, Theo Kurtén, and Mikael Ehn*",
+	"Large Gas-Phase Source of Esters and Other Accretion Products in the Atmosphere",
+	"J. Am. Chem. Soc.",
+	"2023",
+	"145, 7780-7790",
+	"https://doi.org/10.1021/jacs.2c10398",
+	"Open Access",
+	"https://pubs.acs.org/doi/epdf/10.1021/jacs.2c10398?ref=article_openPDF",	"",
+	"1,3",
+"Estela Guerrero De Leon, Hugo Sanchez-Martinez, Juan A. Moran-Pinzon, Esther del Olmo Fernandez, and Jose L. Lopez-Perez*",
+	"Computational Structural Revision of Elaeophorbate and Other Triterpenoids with the Help of NAPROC-13. A New Strategy for Structural Revision of Natural Products",
+	"J. Nat. Prod.",
+	"2023",
+	"86, 897-908",
+	"https://doi.org/10.1021/acs.jnatprod.2c01135",
+	"",
+	"",	"",
+	"3,7",
+"Maria Karlsson, Joakim Romson, Thomas Elder, Åsa Emmer*, and Martin Lawoko*",
+	"Lignin Structure and Reactivity in the Organosolv Process Studied by NMR Spectroscopy, Mass Spectrometry, and Density Functional Theory",
+	"Biomacromolecules",
+	"2023",
+	"24, 5, 2314–2326",
+	"https://doi.org/10.1021/acs.biomac.3c00186",
+	"Open Access",
+	"https://pubs.acs.org/doi/epdf/10.1021/acs.biomac.3c00186?ref=article_openPDF",	"",
+	"3",
+"K. J. Winchell, Patrick Y. Yee, Yolanda L. Li, Alexander F. Simafranca, Julia Chang, Christian Beren, Xinyu Liu, Diego Garcia Vidales, Robert J. Thompson, Charlene Z. Salamat, Quynh M. Duong, Robert S. Jordan, Benjamin J. Schwartz, William M. Gelbart, Yves Rubin*, and Sarah H. Tolbert*",
+	"Designing Amphiphilic Conjugated Polyelectrolytes for Self-Assembly into Straight-Chain Rod-like Micelles",
+	"Macromolecules",
+	"2023",
+	"56, 8, 3160–3170",
+	"https://doi.org/10.1021/acs.macromol.2c02057",
+	"",
+	"",	"",
+	"1",
+"Shahzaib Ahamad*, Kanipakam Hema, and Dinesh Gupta*",
+	"Identification of Novel Tau-Tubulin Kinase 2 Inhibitors Using Computational Approaches",
+	"ACS Omega",
+	"2023",
+	"8, 14, 13026–13037",
+	"https://doi.org/10.1021/acsomega.3c00225",
+	"Open Access",
+	"https://pubs.acs.org/doi/epdf/10.1021/acsomega.3c00225?ref=article_openPDF",	"",
+	"1,6",
+"Kiran K. Yalamanchi*, Yang Li, Tairan Wang, M. Monge-Palacios, and S. Mani Sarathy",
+	"Large-scale thermochemistry calculations for combustion models",
+	"Applications in Energy and Combustion Science",
+	"2022",
+	"12, 100084",
+	"https://doi.org/10.1016/j.jaecs.2022.100084",
+	"Open Access",
+	"https://www.sciencedirect.com/science/article/pii/S2666352X22000279?via%3Dihub",	"",
+	"3",
+"Tsuyoshi Wauke, Novriyandi Hanif, Sean Ohlinger, Nicole Joy de Voogd, Viqqi Kurnianda, Takahiro Jomori, and Junichi Tanaka*",
+	"Amitorin, a Cytotoxic Diterpenoid from a Sponge <I>Halichondria</I> sp.",
+	"Chem. Lett.",
+	"2022",
+	"51, 11, 1080-1082",
+	"https://doi.org/10.1246/cl.220371",
+	"",
+	"",	"Includes Wavefunction Author(s)",
+	"3,7",
+"Jia-Meng Jiang, Ze-Hui Shi, Xue-Wen Yang, Dan Zhu, Bao-Jun Zhao, Yue Gao, Dan Xia, Zhi-Qi Yin*, and Ke Pan*",
+	"Structural Revision of the Stemona Alkaloids Tuberostemonine O, Dehydrocroomines A and B, and Dehydrocroomine",
+	"J. Nat. Prod.",
+	"2022",
+	"85 (8), 2110-2115",
+	"https://doi.org/10.1021/acs.jnatprod.2c00332",
+	"",
+	"",	"",
+	"3,7",
+"McGeoch*, J.E.M. and McGeoch, M.W.",
+	"Chiral 480 nm absorption in the hemoglycin space polymer: a possible link to replication",
+	"Sci. Rep.",
+	"2022",
+	"12, 16198",
+	"https://doi.org/10.1038/s41598-022-21043-4",
+	"Open Access",
+	"https://www.nature.com/articles/s41598-022-21043-4.pdf",	"",
+	"1,6",
+"Chiara Borsari, Erhan Keles, Jacob A. McPhail, Alexander Schaefer, Rohitha Sriramaratnam, Wojciech Goch, Thorsten Schaefer, Martina De Pascale, Wojciech Bal, Matthias Gst aiger, John E. Burke, and Matthias P. Wymann*",
+	"Covalent Proximity Scanning of a Distal Cysteine to Target PI3K&alpha;",
+	"J. Am. Chem. Soc.",
+	"2022",
+	"144, 14, 6326–6342",
+	"https://doi.org/10.1021/jacs.1c13568",
+	"Open Access",
+	"https://pubs.acs.org/doi/epdf/10.1021/jacs.1c13568?ref=article_openPDF",	"",
+	"5",
+"Murray G. Rosenberg and Udo H. Brinker*",
+	"Carbene Routes to Cyclopropatetrahedrane",
+	"J. Org. Chem.",
+	"2022",
+	"87, 24, 16902–16906",
+	"https://doi.org/10.1021/acs.joc.2c02217",
+	"Open Access",
+	"https://pubs.acs.org/doi/epdf/10.1021/acs.joc.2c02217?ref=article_openPDF",	"",
+	"4",
+"Toshiki Shimizu, Dominik Lungerich*, Koji Harano*, and Eiichi Nakamura*",
+	"Time-Resolved Imaging of Stochastic Cascade Reactions over a Sub-millisecond to Second Time Range at the Angstrom Level",
+	"J. Am. Chem. Soc.",
+	"2022",
+	"144, 9797–9805",
+	"https://doi.org/10.1021/jacs.2c02297",
+	"",
+	"",	"",
+	"5",
+"Hang-Fei Tu, Aliénor Jeandin, and Marcos G. Suero*",
+	"Catalytic Synthesis of Cyclopropenium Cations with Rh-Carbynoids",
+	"J. Am. Chem. Soc.",
+	"2022",
+	"144, 37, 16737–16743",
+	"https://doi.org/10.1021/jacs.2c07769",
+	"Open Access",
+	"https://pubs.acs.org/doi/epdf/10.1021/jacs.2c07769?ref=article_openPDF",	"",
+	"4",
+"Helen Hölzel, Philipp Haines, Ramandeep Kaur, Dominik Lungerich*, Norbert Jux*, and Dirk Guldi*",
+	"Probing charge-management across the π-systems of nanographenes in regioisomeric electron donor-acceptor architectures",	"J. Am. Chem. Soc.",
+	"2022",
+	"144, 8977–8986",
+	"https://doi.org/10.1021/jacs.2c00456",
+	"",
+	"",	"",
+	"5",
+"Anna M. Costa*, Víctor Cascales, Alejandro Castro-Alvarez, and Jaume Vilarrasa*",
+	"Computational Study of the Stability of Pyrrolidine-Derived Iminium Ions: Exchange Equilibria between Iminium Ions and Carbonyl Compounds",
+	"ACS Omega",
+	"2022",
+	"7, 22, 18247–18258",
+	"https://doi.org/10.1021/acsomega.1c07020",
+	"Open Access",
+	"https://pubs.acs.org/doi/epdf/10.1021/acsomega.1c07020?ref=article_openPDF",	"",
+	"1,3",
+"Dan Xia, Zi-Han Wang, Jia-Meng Jiang, Xue-Wen Yang, Yue Gao, Yin-Ying Xu, Lin-Yue Chang, Dan Zhu, Bao-Jun Zhao, Xin-Liu Zhu, Jian Zhang, Zhi-Qi Yin,* and Ke Pan*",
+	"Lycojapomines A-E: Lycopodium Alkaloids with Anti-Renal Fibrosis Potential from <i>Lycopodium japonicum</i>",
+	"Org. Lett.",
+	"2022",
+	"24, 25, 4684–4688",
+	"https://doi.org/10.1021/acs.orglett.2c01877",
+	"",
+	"",	"",
+	"3,7",
+"Naoaki Kurisawa, Arihiro Iwasaki*, Kazuya Teranuma, Shingo Dan, Chikashi Toyoshima, Masaru Hashimoto, and Kiyotake Suenaga*",
+	"Structural Determination, Total Synthesis, and Biological Activity of Iezoside, a Highly Potent Ca2+-ATPase Inhibitor from the Marine Cyanobacterium <i>Leptochromothrix valpauliae</i>",
+	"J. Am. Chem. Soc.",
+	"2022",
+	"144, 24, 11019–11032",
+	"https://doi.org/10.1021/jacs.2c04459",
+	"",
+	"",	"",
+	"3,4,7",
+"Marco Masi, Stefany Castaldi, Francisco Sautua, Gennaro Pescitelli*, Marcelo Anibal Carmona, and Antonio Evidente*",
+	"Truncatenolide, a Bioactive Disubstituted Nonenolide Produced by <i>Colletotrichum truncatum</i>, the Causal Agent of Anthracnose of Soybean in Argentina: Fungal Antagonism and SAR Studies",
+	"J. Agric. Food Chem.",
+	"2022",
+	"70, 32, 9834–9844",
+	"https://doi.org/10.1021/acs.jafc.2c02502",
+	"Open Access",
+	"https://pubs.acs.org/doi/epdf/10.1021/acs.jafc.2c02502?ref=article_openPDF",   	"",
+	"1,3",
+"Vili-Taneli Salo,* Rashid Valiev, Susi Lehtola, and Theo Kurtén*",
+	"Gas-Phase Peroxyl Radical Recombination Reactions: A Computational Study of Formation and Decomposition of Tetroxides",
+	"J. Phys. Chem. A",
+	"2022",
+	"126, 4046-4056",
+	"https://doi.org/10.1021/acs.jpca.2c01321",
+	"Open Access",
+	"https://pubs.acs.org/doi/epdf/10.1021/acs.jpca.2c01321?ref=article_openPDF", 	"",
+	"3",
+"Tappey H. Jones*, Daniel P. Harrison, Carla Menegatti, Emily Mevers, Kenneth Knott, Paul Marek, Derek A. Hennen, Matt T. Kasson, Angie M. Macias, Brian Lovett, and Ralph A. Saporito",
+	"Deoxybuzonamine Isomers from the Millipede <i>Brachycybe lecontii</i> (Platydesmida: Andrognathidae)",
+	"J. Nat. Prod.",
+	"2022",
+	"85, 4, 1134–1140",
+	"https://doi.org/10.1021/acs.jnatprod.2c00077",
+	"",
+	"",	"",
+	"3,7",
+"Tayeb Kakeshpour and Ad Bax*",
+	"Simultaneous Quantification of H<sub>2</sub>O<sub>2</sub> and Organic Hydroperoxides by <sup>1</sup>H NMR Spectroscopy",
+	"Anal. Chem.",
+	"2022",
+	"94, 15, 5729–5733",
+	"https://doi.org/10.1021/acs.analchem.2c00264",
+	"Open Access",
+	"https://pubs.acs.org/doi/epdf/10.1021/acs.analchem.2c00264?ref=article_openPDF",	"",
+	"3",
+"J. Grant Hill and Anthony C. Legon*",
+	"Radial Potential Energy Functions of Linear Halogen-Bonded Complexes YX···ClF (YX = FB, OC, SC, N2) and the Effects of Substituting X by Second-Row Analogues: Mulliken Inner and Outer Complexes",
+	"J. Phys. Chem. A",
+	"2022",
+	"126, 16, 2511–2521",
+	"https://doi.org/10.1021/acs.jpca.2c01205",
+	"Open Access",
+	"https://pubs.acs.org/doi/epdf/10.1021/acs.jpca.2c01205?ref=article_openPDF",	"",
+	"5",
+"Leiyang Lv*, Huijun Qian, Anna B. Crowell, Shuming Chen*, and Zhiping Li*",
+	"Pd/NHC-Controlled Regiodivergent Defluorinative Allylation of <i>gem</i>-Difluorocyclopropanes with Allylboronates",
+	"ACS Catal.",
+	"2022",
+	"12, 11, 6495–6505",
+	"https://doi.org/10.1021/acscatal.2c01391",
+	"",
+	"",	"",
+	"1,5",
+"Zeynep Mine Senol, Serap Çetinkaya, Ali Fazıl Yenidünya, Faika Basoglu-Ünal, Abdulilah Ece*",	"Epichlorohydrin and tripolyphosphate-crosslinked chitosan–kaolin composite for Auramine O dye removal from aqueous solutions: Experimental study and DFT calculations",
+	"Int. J. Biol.",
+	"2022",
+	"119, 318-330",	"https://doi.org/10.1016/j.ijbiomac.2022.01.008",
+	"",
+	"",	"",
+	"1,5",
+"Danielle T. Webb, Matthew R. Nagorzanski, David M. Cwiertny, and Gregory H. LeFevre*",
+	"Combining Experimental Sorption Parameters with QSAR to Predict Neonicotinoid and Transformation Product Sorption to Carbon Nanotubes and Granular Activated Carbon",
+	"ACS EST Water",
+	"2022",
+	"2, 1, 247–258",
+	"https://doi.org/10.1021/acsestwater.1c00492",
+	"Open Access",
+	"https://pubs.acs.org/doi/epdf/10.1021/acsestwater.1c00492?ref=article_openPDF",	"",
+	"1,5",
+"Aidan W. McFord, Craig P. Butts*, Natalie Fey*, and Roger W. Alder*",
+	"3 x Axial vs 3 x Equatorial: The ΔGGA Value Is a Robust Computational Measure of Substituent Steric Effects",
+	"J. Am. Chem. Soc.",
+	"2021",
+	"143, 34, 13573–13578",
+	"https://doi.org/10.1021/jacs.1c04247",
+	"",
+	"",	"",
+	"1,3,5",
+"Sekiha Ishikawa, Yoshikazu Masuyama, Takeshi Adachi, Takeshi Shimonishi, Shotaro Morimoto, and Yoo Tanabe*",
+	"Synthesis of Naphthaleman Family Utilizing Regiocontrolled Benzannulation: Unique Molecules Composed of Multisubstituted Naphthalenes",
+	"ACS Omega",
+	"2021",
+	"6, 48, 32682–32694",
+	"https://doi.org/10.1021/acsomega.1c04413",
+	"Open Access",
+	"https://pubs.acs.org/doi/epdf/10.1021/acsomega.1c04413?ref=article_openPDF",	"",
+	"",
+"Galib Hasan,* Rashid R. Valiev, Vili-Taneli Salo, and Theo Kurtén*",
+	"Computational Investigation of the Formation of Peroxide (ROOR) Accretion Products in the OH- and NO<sub>3</sub>-Initiated Oxidation of &alpha;-Pinene",
+	"J. Phys. Chem. A",
+	"2021",
+	"125, 10632-10639",
+	"https://doi.org/10.1021/acs.jpca.1c08969",
+	"Open Access",
+	"https://pubs.acs.org/doi/epdf/10.1021/acs.jpca.1c08969?ref=article_openPDF",	"",
+	"3,5",
+"Corey A. Baldasare and Paul G. Seybold*",
+	"Computational Estimation of the Aqueous Acidities of Alcohols, Hydrates, and Enols",
+	"J. Phys. Chem. A",
+	"2021",
+	"125, 17, 3600-3605",
+	"https://doi.org/10.1021/acs.jpca.1c01330",
+	"",
+	"",	"",
+	"8",
+"Dominik Lungerich*, Helen Hölzel, Koji Harano, Norbert Jux, Konstantin Y. Amsharov, and Eiichi Nakamura*",	"A Singular Molecule-to-Molecule Transformation on Video – The Bottom-Up Synthesis of Fullerene C<sub>60</sub> from Truxene Derivative C<sub>60</sub>H<sub>30</sub>",
+	"ACS Nano",
+	"2021",
+	"15, 12804–12814",
+	"https://doi.org/10.1021/acsnano.1c02222",
+	"",
+	"",	"",
+	"4,5",
+"W. Buijs",
+	"Molecular Modeling Study to the Relation between Structure of LPEI, Including Water-Induced Phase Transitions and CO<sub>2</sub> Capturing Reactions",
+	"Ind. Eng. Chem. Res.",
+	"2021",
+	"60 (30), 11309-11316",
+	"https://doi.org/10.1021/acs.iecr.1c00846",
+	"Open Access",
+	"https://pubs.acs.org/doi/epdf/10.1021/acs.iecr.1c00846?ref=article_openPDF",	"",
+	"4,5",
+"Carl Jacky Saint-Louis, David J. Warner, Katie S. Keane, Melody D. Kelley, Connor M. Meyers, and Silas C. Blackstock*",
+	"Photo-Electro switchable Arylaminoazobenzenes",
+	"J. Org. Chem.",
+	"2021",
+	"86, 17, 11341–11353",
+	"https://doi.org/10.1021/acs.joc.1c00763",
+	"",
+	"",	"",
+	"4,5",
+"Siddharth Iyer, Matti P. Rissanen, Rashid Valiev, Shawon Barua, Jordan E. Krechmer, Joel Thornton, Mikael Ehn and Theo Kurtén",
+	"Molecular mechanism for rapid autoxidation in α-pinene ozonolysis",
+	"Nat. Commun.",
+	"2021",
+	"12, 878",
+	"https://doi.org/10.1038/s41467-021-21172-w",
+	"Open Access",
+	"https://www.nature.com/articles/s41467-021-21172-w.pdf",	"",
+	"4,5",
+"Priyanka Venkatachalam, Savithiri Ganesan, Subadevi Rengapillai*, and Sivakumar Marimuthu*",
+	"Gradual Development of Maricite NaMnPO<sub>4</sub> with the Influence of Diol Chain Length on the Polyol Process of Surpassed Sodium Intercalation",
+	"Ind. Eng. Chemi. Res.",
+	"2021",
+	"60, 16, 5861-5868",
+	"https://doi.org/10.1021/acs.iecr.1c00102",
+	"",
+	"",	"",
+	"1,5",
+"Anna Joselle V. Lomboy and Robert Q. Topper*",
+	"Nonuniform Proton Transfer and Strong Hydrogen Bonding within Cation, Anion, and Neutral Clusters of Ammonia and Hydrogen Fluoride",
+	"J. Phys. Chem. A",
+	"2021",
+	"125, 12, 2546-2557",
+	"https://doi.org/10.1021/acs.jpca.1c00732",
+	"",
+	"",	"",
+	"1,5",
+"Duane D. Miller*, Jie Yu, and Steven S.C. Chuang*",
+	"Unraveling the Structure and Binding Energy of CO<sub>2</sub>/H<sub>2</sub>O on Amine Sorbents",
+	"J. Phys. Chem. C",
+	"2020",
+	"124, 45, 24677-24689",
+	"https://doi.org/10.1021/acs.jpcc.0c04942",
+	"",
+	"",
+	"",
+	"1,5",
+"Wim Buijs",
+	"Molecular Modeling Study of the SO<sub>2</sub> Deactivation of an Amine Resin and a Procedure to Avoid SO<sub>2</sub> Deactivation Using a Polyethylene Glycol/Tertiary Amine System",
+	"Ind. Eng. Chem. Res.",
+	"2020",
+	"59, 30, 13388–13395",
+	"https://doi.org/10.1021/acs.iecr.0c01800",
+	"Open Access",
+	"https://pubs.acs.org/doi/epdf/10.1021/acs.iecr.0c01800?ref=article_openPDF",
+	"",
+	"4,5",
+"Dong-Dong Zhang, Jin-Biao Xu, Yao -Yue Fan, Li-She Gan, Hua Zhang, and Jian-min Yue",
+	"Daphnillonins A and B: Alkaloids Representing Two Unknown Carbon Skeletons from <i>Daphniphyllum longeracemosum</i>",
+	"J. Org. Chem.",
+	"2020",
+	"85, 5, 3742-3747",
+	"https://doi.org/10.1021/acs.joc.9b03310",
+	"",
+	"",	"",
+	"3,7",
+"Shuming Chen, Jonathan Wong, and K. N. Houk",
+	"Mechanism of the Manolikakes Enamide-Based Domino Reaction for the Stereospecific Construction of Tetrahydropyrans",
+	"J. Org. Chem.",
+	"2020",
+	"85, 5, 3806-3811",
+	"https://doi.org/10.1021/acs.joc.9b03440",
+	"",
+	"",	"",
+	"3",
+"Isabel M. Klein, Corey C. Husic, Dávid P. Kovács, Nicolas J. Choquette, and Maxwell J. Robb*",
+	"Validation of the CoGEF Method as a Predictive Tool for Polymer Mechanochemistry",
+	"J. Am. Chem. Soc.",
+	"2020",
+	"142, 38, 16364–16381",
+	"https://doi.org/10.1021/jacs.0c06868",
+	"",
+	"",	"",
+	"1,3",
+"Hatsumi Wakamatsu, Yosuke Matsuo, Mohamed Omar, Yoshinori Saito, Koyo Mishida, and Takahashi Tanaka*",
+	"Oxidation of the Oak Ellagitannin, Vescalagin",
+	"J. Nat. Prod.",
+	"2020",
+	"83, 2, 413-421",
+	"https://doi.org/10.1021/acs.jnatprod.9b00917",
+	"",
+	"",	"",
+	"1,3",
+"Zahra A. Tabasi, Joshua C. Walsh, Graham J. Bodwell, David W. Thompson, and Yuming Zhao",	"Crystal Engineering and Photophysical Properties of Phenyl-Pyrenoimidazole Systems",
+	"Cryst. Growth Des.",
+	"2020",
+	"20, 3, 1681-1693",
+	"https://doi.org/10.1021/acs.cgd.9b01443",
+	"",
+	"",	"",
+	"1,5",
+"Dominik Lungerich*, Jakob F. Hitzenberger, Michael Ruppel, Tibor Döpper, Matthias Witt, Ivana Ivanović-Burmacović, Andreas Görling, Norbert Jux*, and Thomas Drewello*",
+	"Gas phase transformation of fluorinated benzoporphyrins to porphyrin-embedded conical nanocarbons",
+	"Chem. Eur. J.",
+	"2020",
+	"26, 12180–12187",
+	"https://doi.org/10.1002/chem.202002638",
+	"Open Access",
+	"https://chemistry-europe.onlinelibrary.wiley.com/doi/epdf/10.1002/chem.202002638",	"",
+	"5",
+"Kleoniki Giannousi, George Dimitrios Geromichalos, Dionysia Kakolyri, Stefanos Mourdikoudis, and Catherine Dendrinou-Samara",
+	"The interaction of ZnO nanostructures with proteins: In vitro fibrillation/antifibrillations studies and in silico molecular docking simulations",
+	"ACS Chem. Neurosci.",
+	"2020",
+	"11, 3, 436-444",
+	"https://doi.org/10.1021/acschemneuro.9b00642",
+	"",
+	"",	"",
+	"1,5",
+"Keisuke Fukaya, Daisuke Urabe*, Masato Hiraizumi, Keiichi Noguchi, Takashi Matsumoto, and Kaori Sakurai*",
+	"Computational and Experimental Analysis on the Conformational Preferences of Anticancer Saponin OSW-1",
+	"J. Org. Chem.",
+	"2020",
+	"85, 2, 339-344",
+	"https://doi.org/10.1021/acs.joc.9b02085",
+	"",
+	"",
+	"",
+	"1",
+"Hans Choi, Harry J. Shirley, Harry R. M. Aitken, Tim Schulte, Tilo Söhnel, Paul A. Hume, Margaret A. Brimble* and Daniel P. Furkert*",
+	"Intermolecular Diels-Alder Cycloaddition/Cross-Coupling Sequences of 2-Bromo-1,3-butadienes",
+	"Org. Lett.",
+	"2020",
+	"22, 3, 1022-1027",
+	"https://doi.org/10.1021/acs.orglett.9b04567",
+	"",
+	"",	"",
+	"1",
+"Rong Fan, Ryo Sumitani, and Tomoyuki Mochida*",
+	"Synthesis and Reactivity of Cyclopentadienyl Ruthenium(II)Complexes with Tris(alkylthio)benzenes: Transformation between Dinuclear and Sandwich-Type Complexes",
+	"ACS Omega",
+	"2020",
+	"5, 4, 2034-2040",
+	"https://doi.org/10.1021/acsomega.9b04272",
+	"Open Access",
+	"https://pubs.acs.org/doi/epdf/10.1021/acsomega.9b04272?ref=article_openPDF",	"",
+	"3,5",
+"Samaneh Bashiri, Jafar Abdollahzadeh, Roberta Di Lecce, Daniela Alioto, Marcin Górecki, Gennaro Pescitelli, Marco Masi*, and Antonio Evidente",
+	"Rabenchromenone and Rabenzophenone, Phytotoxic Tetrasubstituted Chromenone and Hexasubstituted Benzophenone Constituents Produced by the Oak-Decline-Associated Fungus <i>Fimetariella rabenhorstii</i>",
+	"J. Nat. Prod.",
+	"2020",
+	"83, 2, 447-452",
+	"https://doi.org/10.1021/acs.jnatprod.9b01017",
+	"Open Access",
+	"https://pubs.acs.org/doi/pdf/10.1021/acs.jnatprod.9b01017?ref=article_openPDF",	"",
+	"1,5",
+"Qiuying Wang, Kaijin Zhang, Wei Wang, Guojian Zhang, Tianjiao Zhu, Qian Che, Qianqun Gu, and Dehai Li*",
+	"Amphiepicoccins A-J: Epipolythiodioxopiperazines from the Fish-Gill-Derived Fungus <i>Epicoccum nigrum</i> HDN17-88",
+	"J. Nat. Prod.",
+	"2020",
+	"83, 2, 524-531",
+	"https://doi.org/10.1021/acs.jnatprod.9b01242",
+	"",
+	"",	"",
+	"3",
+"Karolina Tiara, Mykhaylo A. Potopnyk, Pawel Swider, and Slawomir Jarosz*",
+	"Stereo controlled Debenzylative Cycloetherification Reaction as a Route to Enantiopure C-Furanosides with Amino Substituents in the Side Chain",
+	"J. Org. Chem.",
+	"2020",
+	"85, 5, 3517-3526",
+	"https://doi.org/10.1021/acs.joc.9b03247",
+	"Open Access",
+	"https://pubs.acs.org/doi/epdf/10.1021/acs.joc.9b03247?ref=article_openPDF",	"",
+	"3",
+"Cyndi Qixin He, Ching Ching Lam, Peiyuan Yu, Zhihui Song, Maggie Chen, Yu-hong Lam, Shuming Chen, and K. N. Houk",
+	"Catalytic Effects of Ammonium and Sulfonium Salts and External Electric Fields on Aza-Diels–Alder Reactions",
+	"J. Org. Chem.",
+	"2020",
+	"84, 4, 2618-2625",
+	"https://doi.org/10.1021/acs.joc.9b03446",
+	"",
+	"",	"",
+	"3",
+"Samuele Sala, Gareth L. Nealon, Alexandre N. Sobolev, Jane Fromont, Oliver Gomez, and Gavin R. Flematti*",
+	"Structure Reassignment of Echinosulfone A and the Echinosulfonic Acids A-D Supported by Single-Crystal X-ray Diffraction and Density Functional Theory Analysis",
+	"J. Nat. Prod.",
+	"2020",
+	"83, 1, 205-110",
+	"https://doi.org/10.1021/acs.jnatprod.9b00902",
+	"",
+	"",	"",
+	"3",
+"Miguel A. Gonzálvez, Albert Gallen, Montserrat Ferrer*, and Manuel Martínez*",
+	"Self-Assembly and Properties of a Discrete Water-Soluble Prussian Blue Analogue Fe<sup>II</sup>/Co<sup>III</sup> Cube: Confinement of a Water Molecule in Aqueous Solution",
+	"Inorg. Chem.",
+	"2020",
+	"59, 3, 1582-1587",
+	"https://doi.org/10.1021/acs.inorgchem.9b03274",
+	"",
+	"",	"",
+	"1,5",
+"Braden D. Kelly* and William R. Smith*",
+	"Alchemical Hydration Free-Energy Calculations Using Molecular Dynamics with Explicit Polarization and Induced Polarity Decoupling: An On–the–Fly Polarization Approach",
+	"J. Chem. Theory Comput.",
+	"2020",
+	"16, 2, 1146-1161",
+	"https://doi.org/10.1021/acs.jctc.9b01139",
+	"",
+	"",	"",
+	"1,5",
+"Bun Chan",
+	"Aqueous-Phase Conformations of Lactose, Maltose, and Sucrose and the Assessment of Low-Cost DFT Methods with the DSCONF Set of Conformers for the Three Disaccharides",
+	"J. Phys. Chem. A",
+	"2020",
+	"124, 3, 582-590",
+	"https://doi.org/10.1021/acs.jpca.9b10932",
+	"",
+	"",	"",
+	"3",
+"Yuji Shinohara and Naoto Tsubouchi*",
+	"Electronic State of Low-Rank Coals with Exchanged Sodium Cations",
+	"ACS Omega",
+	"2020",
+	"5, 3, 1688-1697",
+	"https://doi.org/10.1021/acsomega.9b03780",
+	"Open Access",
+	"https://pubs.acs.org/doi/epdf/10.1021/acsomega.9b03780?ref=article_openPDF",
+	"",
+	"1,5,6",
+"Warren Hehre*, Philip Klunzinger, Bernard Deppmeier, Andy Driessen, Noritaka Uchida, Masaru Hashimoto, Eri Fukushi, and Yusuke Takata",
+	"Efficient Protocol for Accurately Calculating <sup>13</sup>C Chemical Shifts of Conformationally Flexible Natural Products: Scope, Assessment, and Limitations",
+	"J. Nat. Prod.",
+	"2019",
+	"82(8), 2299-2306",
+	"https://doi.org/10.1021/acs.jnatprod.9b00603",
+	"",
+	"",	"Wavefunction Article",
+	"1,3,7",
+"Kristian H. Møller, Theo Kurtén, Kelvin H. Bates, Joel A. Thornton, and Henrik G. Kjaergaard*",
+	"Thermalized Epoxide Formation in the Atmosphere",
+	"J. Phys. Chem. A",
+	"2019",
+	"123, 49, 10620–10630",
+	"https://doi.org/10.1021/acs.jpca.9b09364",
+	"",
+	"",	"",
+	"3",
+"Wim Buijs",
+	"Direct Air Capture of CO<sub>2</sub> with an Amine Resin: A Molecular Modelling Study of the Deactivation Mechanism by CO<sub>2</sub>",
+	"Ind. Eng. Chem. Res.",
+	"2019",
+	"58, 32, 14705-14708",
+	"https://doi.org/10.1021/acs.iecr.9b02637",
+	"Open Access",
+	"https://pubs.acs.org/doi/epdf/10.1021/acs.iecr.9b02637?ref=article_openPDF",	"",
+	"4,5",
+"Hsin-Kai Kao, Xin-Jie Lin, Bor-Cherng Hong,* Van-Wei Yang, and Gene-Hsiang Lee",
+	"Enantioselective Synthesis of Yohimbine Analogues by an Organocatalytic and Pot-Economic Strategy",
+	"J. Org. Chem.",
+	"2019",
+	"84, 12138-12147",
+	"https://doi.org/10.1021/acs.joc.9b01193",
+	"",
+	"",	"",
+	"3,5",
+"David J. Bergman and Edward M. Kosower",
+	"Theory of new states, FEXs, Fast-formed Excited states by the combination of an IR photon and water",
+	"Spectrochimica Acta Part A",
+	"2019",
+	"215, 303-306",
+	"https://doi.org/10.1016/j.saa.2019.02.095",
+	"",
+	"",	"",
+	"2,5",
+"Muhammad Zeeshan, Vahid Nozari, Seda Keskin*, and Alper Uzun*",
+	"Structural Factors Determining Thermal Stability of Ionic Liquids/MOF Composites: Imidazolium Ionic Liquids Combined with CuBTC and ZIF-8",
+	"Ind. Eng. Chem. Res.",
+	"2019",
+	"58, 31, 14124–14138",
+	"https://doi.org/10.1021/acs.iecr.9b02415",
+	"",
+	"",	"",
+	"1",
+"Rashid R. Valiev*, Galib Hasan, Vili-Taneli Salo, Jakub Kubečka, and Theo Kurtén*",
+	"Intersystem Crossings Drive Atmospheric Gas-Phase Dimer Formation",
+	"J. Phys. Chem. A",
+	"2019",
+	"123, 30, 6596–6604",
+	"https://doi.org/10.1021/acs.jpca.9b02559",
+	"",
+	"",	"",
+	"3",
+"Armelle Tontsa Tsamo*, Julio Issah Mawouma Pagna, Pamela Kemda Nangmo, Pierre Mkounga, Hartmut Laatsch and Augustin Ephrem Nkengfack",
+	"Rubescins F–H, new vilasinin-type limonoids from the leaves of <i>Trichilia rubescens</i> (Meliaceae)",
+	"Z. Naturforsch.",
+	"2019",
+	"74(7-8), 175-182",	"https://doi.org/10.1515/znc-2018-0187",
+	"",
+	"",	"",
+	"3,7",
+"Yanpeng Zhu, Xiaoyu Guo, Yang Li, and Jiaobing Wang*",
+	"Fusing of Seven HBCs toward a Green Nanographene Propeller",
+	"J. Am. Chem. Soc.",
+	"2019",
+	"141, 5511-5517",
+	"https://doi.org/10.1021/jacs.9b01266",
+	"",
+	"",	"",
+	"1,5",
+"Wim Buijs*, Ibnelwaleed A. Hussein, Mohamed Mahmoud, Abdulmujeeb T. Onawole, Mohammed A. Saad, and Golibjon R. Berdiyorov",
+	"Molecular Modeling Study toward Development of H<sub>2</sub>S-Free Removal of Iron Sulfide Scale from and Gas Wells",
+	"Ind. Eng. Chem. Res.",
+	"2018",
+	"57(31), 10095–10104",
+	"https://doi.org/10.1021/acs.iecr.8b01928",
+	"Open Access",
+	"https://pubs.acs.org/doi/epdf/10.1021/acs.iecr.8b01928?ref=article_openPDF",	"",
+	"1,2,5",
+"Derek T. Ahneman, Jesus G. Estrada, Shishi Lin, Spencer D. Dreher*, and Abigail G. Doyle*",
+	"Predicting reaction performance in C-N cross-coupling using machine learning",
+	"Science",
+	"2018",
+	"6385(360), 186-190",	"https://doi.org/10.1126/science.aar5169",
+	"",
+	"",	"",
+	"1,9",
+"Joel A. Olson, Raymond J. Terryn III, Elizabeth L. Stewart, J. Clayton Baum, and Mark J. Novak",
+	"New insight into the action of tryptanthins against Plasmodium falciparum: Pharmacophore identification via a novel submolecular QSAR descriptor",
+	"J. Mol. Graph. Model.",
+	"2018",
+	"80, 138-146",
+	"https://doi.org/10.1016/j.jmgm.2017.12.013",
+	"",
+	"",	"",
+	"1,5",
+"Anne-Frances Miller*, Jonathan T. Park, Kyle L. Ferguson, Warintra Pitsawong, and Andreas S. Bommarius",
+	"Informing Efforts to Develop Nitroreductase for Amine Production",
+	"Molecules",
+	"2018",
+	"23(2), 211",
+	"https://doi.org/10.3390/molecules23020211",
+	"Open Access",
+	"https://www.mdpi.com/1420-3049/23/2/211/pdf?version=1516811504",	"",
+	"1",
+"Yunlong Zhou, Pablo F. Damasceno,   S. Somashekar, Michael Engel, Falin Tian, Jian Zhu, Rui Huang, Kyle Johnson, Carl McIntyre, Kai Sun, Ming Yang, Peter F. Green, Ayyalusamy Ramamoorthy, Sharon C. Glotzer, and Nicholas A. Kotov",
+	"Unusual multiscale mechanics of biomimetic nanoparticle hydrogels",
+	"Nat. Commun.",
+	"2018",
+	"181",
+	"https://doi.org/10.1038/s41467-017-02579-w",
+	"Open Access",
+	"https://www.nature.com/articles/s41467-017-02579-w.pdf",	"",
+	"1,5",
+"Robert W. Baker",
+	"Asymmetric Induction via the Structural Indenyl Effect",
+	"Organometallics",
+	"2018",
+	"37(3), 433-440",
+	"https://doi.org/10.1021/acs.organomet.7b00841",
+	"",
+	"",	"",
+	"1,5",
+"Adeboye Omolara",
+	"Computational modelling Procedures for Geometry Optimization, Kinetic and Thermodynamic Calculations using Spartan Software - A Review",
+	"Arc. Org. Inorg. Chem. Sci.",
+	"2018",
+	"1(5) 122-125",
+	"https://dx.doi.org/10.32474/AOICS.2018.01.000123",
+	"Available Online",
+	"https://lupinepublishers.com/chemistry-journal/fulltext/computational-modelling-procedures-for-geometry-optimization-kinetic-and-thermodynamic-calculations-using-spartan-software-a-review.ID.000123.php",	"",
+	"1,2,5",
+"Nianqiang Jiang, Ziyong Yuan, Tao Li, Yanpeng Zhu, Yu-Sheng Chen, Liqiong Lin, Jingrui Zhang, Yi-Tsu Chan, and Jiaobing Wang*",
+	"Synthesis and Characterization of Ferrocene Based Hemicages",
+	"J. Org. Chem.",
+	"2018",
+	"83,8, 4824-4830",
+	"https://doi.org/10.1021/acs.joc.8b00146",
+	"",
+	"",	"",
+	"1,5",
+"Edward M. Kosower* and Galina Borz",
+	"Neutral dipole-dipole dimers: A new field in science",
+	"Spectrochimica Acta Part A",
+	"2017",
+	"192, 291-296",
+	"https://doi.org/10.1016/j.saa.2017.11.026",
+	"",
+	"",	"",
+	"1,5",
+"Mark P. Heitz, Kristina L. Fuller, and Kaitlin A Ordiway",
+	"Dissolution of Trihexyltetradecylphosphonium Chloride in Supercritical CO<sub>2</sub>",
+	"Chem Engineering",
+	"2017",
+	"1(2), 12",
+	"https://doi.org/10.3390/chemengineering1020012",
+	"Open Access",
+	"https://www.mdpi.com/2305-7084/1/2/12/pdf?version=1509722131",	"",
+	"1,6",
+"Eva Schütznerová, Allen G. Oliver, Greg A. Slough, and Viktor Krchňák*",
+	"Traceless Solid-Phase Synthesis of Fused Chiral Macrocycles via Conformational-Assisted Cyclic Iminium Formation",
+	"Chem. Eur. J.",
+	"2017",
+	"23, 12876-12885",
+	"https://doi.org/10.1002/chem.201702461",
+	"",
+	"",	"",
+	"1,5",
+"D.R. Eichler and G.A. Papadantonakis",
+	"Methylation of DNA Bases by Dimethyl Sulfate",
+	"Chem. Phys. Lett.",
+	"2017",
+	"689, 8-14",
+	"https://doi.org/10.1016/j.cplett.2017.10.003",
+	"",
+	"",	"",
+	"1,4",
+"Wim Buijs* and Stijn de Flart",
+	"Direct Air Capture of CO<sub>2</sub> with Amine Resin: A Molecular Modeling Study of the CO<sub>2</sub> Capturing Process",
+	"Ind. Eng. Chem. Res.",
+	"2017",
+	"56(43), 12297–12304",
+	"https://doi.org/10.1021/acs.iecr.7b02613",
+	"Open Access",
+	"https://pubs.acs.org/doi/epdf/10.1021/acs.iecr.7b02613?ref=article_openPDF",	"",
+	"1,4,5",
+"Mary J. Garson*, Warren Hehre, Gregory K. Pierens, and Suciati",
+	"Revision of the Structure of Acremine P from a Marine-Derived Strain of <i>Acremonium persicinum</i>",
+	"Molecules",
+	"2017",
+	"22(4), 521-526",
+	"https://doi.org/10.3390/molecules22040521",
+	"Open Access",
+	"https://www.mdpi.com/1420-3049/22/4/521/pdf?version=1490354300",	"Includes Wavefunction Author(s)",
+	"3,7",
+"Anuradha Balasubramanian, Tadahisa Teramoto, Amol A. Kulkarni, Apurba K. Bhattacharjee, and Radhakrishnan Padmanabhan*",
+	"Antiviral activities of selected antimalarials against dengue virus type 2 and Zika virus",
+	"Antivir. Res.",
+	"2017",
+	"137, 141-150",
+	"https://doi.org/10.1016/j.antiviral.2016.11.015",
+	"",
+	"",	"",
+	"1,3,5",
+"Izar Capel Berdiell, Rafal Kulmaczewski, and Malcolm A. Halcrow*",
+	"Iron(II) Complexes of 2,4-Dipyrazolyl-1,3,5-triazine Derivatives—The Influence of Ligand Geometry on Metal Ion Spin State",
+	"Inorg. Chem.",
+	"2017",
+	"56(15), 8817-8828",
+	"https://doi.org/10.1021/acs.inorgchem.7b00699",
+	"",
+	"",	"",
+	"1,5",
+"Thomas Elder*, Laura Berstis, Gregg T. Beckham, and Michael F. Crowley",
+	"Density Function Theory Study of Spirodienone Stereoisomers in Lignin",
+	"Sustainable Chem. Eng.",
+	"2017",
+	"5(8) 7188-7194",
+	"https://doi.org/10.1021/acssuschemeng.7b01373",
+	"",
+	"",	"",
+	"1,3,5",
+"Henrik G. Bohr*, Irene Shim, Cy Stein, Henrik Orum, Henrick F. Hansen, and Troel Koch",
+	"Electronic Structures of LNA Phosphorothioate Oligonucleotides",
+	"Molecular Therapy – Nucleic Acids",
+	"2017",
+	"8, 428-441",
+	"httpd://dx.doi.org/10.1016/j.omtn.2017.05.011",
+	"Available Online",
+	"https://backend.orbit.dtu.dk/ws/portalfiles/portal/134657787/1_s2.0_S2162253117301828_main.pdf",	"",
+	"1,5",
+"Daniel R. Eichler, Haley A. Hamann, Katherine A. Harte, and George A. Papadantonakis*",
+	"Hydration effects on the photoionization energy of 2′-deoxyguanosine 5′-phosphate and activation barriers for guanine methylation by carcinogenic methane diazonium ions",
+	"Chem. Phys. Lett.",
+	"2017",
+	"680, 83-89",
+	"https://doi.org/10.1016/j.cplett.2017.05.025",
+	"",
+	"",	"",
+	"1,2,5",
+"Xavier Garcia-LLinas, Antonio Bauza, Saikat K. Seth, and Antonio Frontera",
+	"Importance of R—CF3···O Tetrel Bonding Interactions in Biological Systems",
+	"J. Phys. Chem. A",
+	"2017",
+	"121(28), 5371-5376",
+	"https://doi.org/10.1021/acs.jpca.7b06052",
+	"",
+	"",	"",
+	"1,5",
+"Serli Onlu* and Melek Turker Sacan",
+	"Impact of geometry optimization methods on QSAR modeling: A case study for predicting human serum albumin binding affinity",
+	"SAR QSAR Environ. Res.",
+	"2017",
+	"28(6), 491-509",	"https://doi.org/10.1080/1062936X.2017.1343253",
+	"",
+	"",	"",
+	"1",
+"Laetitia Schoepff, Lucas Kocher, Stephanie Durot*, and Valerie Heitz*",
+	"Chemically Induced Breathing of Flexible Porphyrinic Covalent Cages",
+	"J. Org. Chem.",
+	"2017",
+	"82(11), 5845-5851",
+	"https://doi.org/10.1021/acs.joc.7b00698",
+	"",
+	"",	"",
+	"1,5",
+"Shizuya Tanaka, Yuna Honmura, Shota Uesugi, Eri Fukushi, Kazuaki Tanaka, Hayato Maeda, Ken-ichi Kimura, Tatsuo Nehira, and Masaru Hashimoto*",
+	"Cyclohelminthol X, a Hexa-substituted Spirocyclopropane from <i>Helminthosporium velutinum</i> yone96: Structural Elucidation, Electronic Circular Dichroism Analysis and Biological Properties",
+	"J. Org. Chem.",
+	"2017",
+	"82(11), 5574-5582",
+	"https://doi.org/10.1021/acs.joc.7b00393",
+	"",
+	"",	"",
+	"1,7",
+"Kenneth M. Doll*, Grigor B. Bantchev, Ering L. Walter, Rex E. Murray, Michael Appell, James C. Lansing, and Bryan R. Moser",
+	"Parameters Governing Ruthenium Sawhorse-Based Decarboxylation of Oleic Acid",
+	"Ind. Eng. Chem. Res.",
+	"2017",
+	"56(4), 864-871",
+	"https://doi.org/10.1021/acs.iecr.6b04555",
+	"",
+	"",	"",
+	"4,5",
+"Kazuaki Kusakabe, Yuna Honmura, Shota Uesugi, Akio Tonouchi, Hayato Maeda, Ken-ichi Kimura, Hiroyuki Koshino, and Masaru Hashimoto*",
+	"Neomacrophorin X, a [4.4.3] Propellane-Type Meroterpenoid from <i>Trichoderma</i> sp. 1212-03",
+	"J. Nat. Prod.",
+	"2017",
+	"80(5), 1484-1492",
+	"https://doi.org/10.1021/acs.jnatprod.6b01177",
+	"",
+	"",	"",
+	"3,7",
+"Serli Onlu* and Melek Turker Sacan",
+	"An in silico algal toxicity model with a wide applicability potential for industrial chemicals and pharmaceuticals",
+	"Environ. Toxicol. Chem.",
+	"2017",
+	"36(4), 1012-1019",
+	"https://doi.org/10.1002/etc.3620",
+	"",
+	"",	"",
+	"1",
+"Olga E. Eremina, Alexander V. Sidorov, Tatyana N. Shekhovstova, Eugene A. Goodilin*, and Irina A. Veselova",
+	"Novel Multilayer Nanostructured Materials for Recognition of Polycyclic Aromatic Sulfur Pollutants and Express Analysis of Fuel Quality and Environmental Health by Surface Enhanced Raman Spectroscopy",
+	"Appl. Mater. Interfaces",
+	"2017",
+	"9(17), 15058-15067",
+	"https://doi.org/10.1021/acsami.7b02018",
+	"",
+	"",	"",
+	"1,5",
+"Mark D. Ellison*, Samuel Menges, Laura Nebel, Gabrielle D’Arcangelo, Anna Kramer, Lee Drahushuk, Steven Shimizu, and Michael S. Strano",
+	"Electrokinetic Transport of Methanol and Lithium Ions Through a 2.25-nm-Diameter Carbon Nanotube Nanopore",
+	"J. Phys. Chem. C",
+	"2017",
+	"121(3), 2205-2013",
+	"https://doi.org/10.1021/acs.jpcc.6b12104",
+	"",
+	"",	"",
+	"5",
+"Serli Onlu* and Melek Turker Sacan",
+	"An in silico approach to cytotoxicity of pharmaceuticals and personal care products on the rainbow trout liver cell line RTL-W1",
+	"Environ. Toxicol. Chem.",
+	"2017",
+	"36(5), 1162-1169",
+	"https://doi.org/10.1002/etc.3663",
+	"",
+	"",	"",
+	"1,3",
+"Duane D. Miller* and Steven S.C. Chuang*",
+	"Control of CO<sub>2</sub> Absorption and Desorption Using Polyethylene",
+	"J. Phys. Chem. C",
+	"2016",
+	"120(44), 25489-25504",
+	"https://doi.org/10.1021/acs.jpcc.6b09506",
+	"",
+	"",	"",
+	"2,3",
+"Krishnan Sriraman, Raymond J. Terryn, III, Xixuan Guo, Mark J. Novak, J. Clayton Baum, and Joel A. Olson*",
+	"Semiquantitative Submolecular Barrier Height Measurements of 4-Aza-8-fluorotryptanthrin Monolayers on HOPG: Orbital-Mediated Tunneling",
+	"J. Phys. Chem. C",
+	"2016",
+	"120(6), 3420–3427",
+	"https://doi.org/10.1021/acs.jpcc.5b11959",
+	"",
+	"",
+	"",
+	"3,5",
+"A. Ozalp, S.C. Yavuz, N. Sabanci, F. Copur, Z. Kokbudak, and E. Saripinar*",
+	"4D-QSAR investigation and pharmacophore identification of pyrrolo[2,1-c][1,4]benzodiazepines using electron conformational–genetic algorithm method",
+	"SAR QSAR Environ. Res.",
+	"2016",
+	"27(4), 317-342",
+	"https://doi.org/10.1080/1062936X.2016.1174152",
+	"",
+	"",	"",
+	"1,3",
+"Kristian H. Møller, Rasmus V. Otkjær, Noora Hyttinen, Theo Kurtén, and Henrik G. Kjaergaard*",
+	"Cost-Effective Implementation of Multiconformer Transition State Theory for Peroxy Radical Hydrogen Shift Reactions",
+	"J. Phys. Chem. A",
+	"2016",
+	"120, 10072-10087",
+	"https://doi.org/10.1021/acs.jpca.6b09370",
+	"Open Access",
+	"https://pubs.acs.org/doi/epdf/10.1021/acs.jpca.6b09370",	"",
+	"3,4",
+"Duane D. Miller* and Steven S.C. Chuang*",
+	"The Effect of Electron-Donating Groups and Hydrogen Bonding on H<sub>2</sub>S Capture over Polyethylene Glycol/Amine Sites",
+	"J. Phys. Chem. C",
+	"2016",
+	"120(2), 1147–1162",
+	"https://doi.org/10.1021/acs.jpcc.5b11796",
+	"",
+	"",	"",
+	"1,2,5",
+"Edward M. Kosower* and Galina Borz",
+	"Low polarity water, a novel transition species at the polyethylene–water interface",
+	"Phys. Chem. Chem. Phys.",
+	"2015",
+	"17, 24895-24900",	"https://doi.org/10.1039/C5CP04439A",
+	"",
+	"",	"",
+	"2,5",
+"P. Erzincan, M. Turker Sacan*, B. Yuce-Dursun, O. Danis, S. Demir, S.S. Erdem, and A. Ogan",
+	"QSAR models for antioxidant activity of new coumarin derivatives",
+	"SAR QSAR Environ. Res.",
+	"2015",
+	"26(7-9), 721-737",	"https://doi.org/10.1080/1062936X.2015.1088571",
+	"",
+	"",	"",
+	"1,3",
+"Marcus Baumann, Andr´e P. Dieskau, Brad M. Loertscher, Mary C. Walton, Sangkil Nam, Jun Xie, David Horne* and Larry E. Overman*",
+	"Tricyclic analogues of epidithiodioxopiperazine alkaloids with promising in vitro and in vivo antitumor activity",
+	"Chem. Sci.",
+	"2015",
+	"6, 4451-4457",
+	"https://doi.org/10.1039/C5SC01536G",
+	"",
+	"",	"",
+	"1,3",
+"Yuna Honmura, Hiroto Takekawa, Kazuaki Tanaka, Hayato Maeda, Tatsuo Nehira*, Warren Hehre, and Masaru Hashimoto*",
+	"Computation-Assisted Structural Elucidation of Epoxyroussoeone and Epoxyroussoedione Isolated from <i>Roussoella japanensis</i> KT1651",
+	"J. Nat. Prod.",
+	"2015",
+	"78, 7, 1505–1510",
+	"https://doi.org/10.1021/np500924n",
+	"",
+	"",	"Includes Wavefunction Author(s)",
+	"3,7",
+"Roberta Gualdani*, Francesco Tadini-Buoninsegni, Mariagrazia Roselli, Ivana Defrenza, Marialessandra Contino, Nicola Antonio Colabugy, and Giovanni Lentini",
+	"Inhibition of hERG potassium channel by the antiarrythmic agent mexiletine and its metabolite m-hydroxymexiletine",
+	"Pharmacol. Res. Perspect.",
+	"2015",
+	"3 (5): e00160",
+	"https://doi.org/10.1002/prp2.160",
+	"Available Online",
+	"https://bpspubs.onlinelibrary.wiley.com/doi/epdf/10.1002/prp2.160",	"",
+	"1,5",
+"Paul G. Seybold",
+	"Computational estimation of the acidities of some inorganic nitrogen acids",
+	"Mol. Phys.",
+	"2015",
+	"114(3–4), 389–393",
+	"https://doi.org/10.1080/00268976.2015.1076582",
+	"",
+	"",	"",
+	"8",
+"Duane D. Miller* and Steven S.C. Chuang*",
+	"Experimental and Theoretical Investigation of SO<sub>2</sub> Adsorption over the 1,3-Phenylenediamine/SiO<sub>2</sub> System",
+	"J. Phys. Chem. C",
+	"2015",
+	"119(12), 6713–6727",
+	"https://doi.org/10.1021/acs.jpcc.5b01131",
+	"",
+	"",	"",
+	"1,2,5",
+"E. Orucu, G. Tugcu, and M.T. Sacan*",
+	"Molecular structure-absorptions study on current textile dyes",
+	"SAR QSAR Environ. Res.",
+	"2014",
+	"25(12), 983-998",
+	"https://doi.org/10.1080/1062936X.2014.976266",
+	"",
+	"",	"",
+	"1,3,6",
+"Daniel Fankhauser, Dušan Kolarski, Wolfram R. Grüning, and François Diederich*",
+	"Resorcin[4]arene-Based Molecular Baskets and Water-Soluble Container Molecules: Synthesis and <sup>1</sup>H NMR Host–Guest Complexation Studies",
+	"Eur. J. Org. Chem.",
+	"2014",
+	"17, 3575–3583",
+	"https://doi.org/10.1002/ejoc.201402140",
+	"",
+	"",	"",
+	"1,5",
+"Troels Koch*, Irene Shim, Morten Lindow, Henrik Ørum, and Henrik G. Bohr",
+	"Quantum Mechanical Studies of DNA and LNA",
+	"Nucleic Acid Therapeutics",
+	"2014",
+	"2(24), 139-148",
+	"https://doi.org/10.1089/nat.2013.0465",
+	"Available Online",
+	"https://www.liebertpub.com/doi/epdf/10.1089/nat.2013.0465",	"",
+	"5",
+"P. Ganga Raju Achary",
+	"Simplified molecular input line entry system-based optimal descriptors: QSAR modelling for voltage gated potassium channel subunit Kv7.2",
+	"SAR QSAR Environ. Res.",
+	"2014",
+	"25(1), 73-90",
+	"https://doi.org/10.1080/1062936X.2013.842930",
+	"",
+	"",	"",
+	"5",
+"Changming Fang, Xiaoqian Lu, Wim Buijs, Zhaochuan Fan, Fatma Elif Genceli Güner, Marijn A .van Huis,  Geert-Jan Witkamp, and Thijs J. H. Vlugt*",
+	"Crystal structure, stability, and electronic properties of hydrated metal sulfates MSO<sub>4</sub>(H<sub>2</sub>O)<sub>n</sub> (M=Ni, Mg; n=6, 7) and their mixed phases: A first principles study",
+	"Chemical Engineering Science",
+	"2014",
+	"121, 77–86",
+	"https://doi.org/10.1016/j.ces.2014.07.026",
+	"",
+	"", 	"",
+	"1,5",
+"Julie E. M. McGeoch* and Malcolm W. McGeoch",
+	"Polymer Amide as an Early Topology",
+	"PLOS ONE",
+	"2014",
+	"9(7) e103036",
+	"https://doi.org/10.1371/journal.pone.0103036",
+	"Available Online",
+	"https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0103036&type=printable",	"",
+	"1,5",
+"Paul G. Seybold*",
+	"Quantum chemical estimation of the acidities of some inorganic oxoacids",
+	"Mol. Phys.",
+	"2014",
+	"113(3–4), 232–236",
+	"https://doi.org/10.1080/00268976.2014.927080",
+	"",
+	"",	"",
+	"8",
+"Jianrong Li, Wim Buijs, Rob J. Berger, Jacob A. Moulijna and Michiel Makkee*",
+	"Sorbitol dehydration in a ZnCl<sub>2</sub> molten salt hydrate medium: molecular modeling",
+	"Catal. Sci. Technol.",
+	"2014",
+	"4, 152-163",
+	"https://doi.org/10.1039/C3CY00686G",
+	"",
+	"",	"",
+	"1,3,5",
+"Patricia Wright*, Alexander Alex, and Frank Pullen",
+	"Predicting collision-induced dissociation spectra: Semi-empirical calculations as a rapid and effective tool in software-aided mass spectral interpretation",
+	"Mass Spectrom.",
+	"2014",
+	"28, 1127-1143",
+	"https://doi.org/10.1002/rcm.6870",
+	"",
+	"",	"",
+	"1,5",
+"S. Eric*, M. Kalinic, K. Ilic, and M. Zloh",
+	"Computational classification models for predicting the interaction of drugs with P-glycoprotein and breast cancer resistance protein",
+	"SAR QSAR Environ. Res.",
+	"2014",
+	"25(12), 939-966",
+	"https://doi.org/10.1080/1062936X.2014.976265",
+	"",
+	"",	"",
+	"1",
+"T.S. Garcia, D.C. Silva, J.C. Gertrudes, V.G. Maltarollo, and K.M. Honorio*",
+	"Molecular features related to the binding of PPARδ agonists from QSAR and docking analyses",
+	"SAR QSAR Environ. Res.",
+	"2013",
+	"2(24), 157-173",
+	"https://doi.org/10.1080/1062936X.2012.751453",
+	"",
+	"",	"",
+	"1",
+"Krishnan Sriraman, Mark J. Novak, J. Clayton Baum, Andrew Herron, Joel A. Olson*",
+	"Surface behavior and imaging of the lowest unoccupied molecular orbital of indolo[2,1-b]quinazoline-6,12-dione (tryptanthrin) via scanning tunneling microscopy",
+	"Surface Science",
+	"2013",
+	"616 110–114",
+	"https://doi.org/10.1016/j.susc.2013.06.010",
+	"",
+	"",	"",
+	"5",
+"Katharine J. Cahill and Richard P. Johnson*",
+	"Beyond Frontier Molecular Orbital Theory: A Systematic Electron Transfer Model (ETM) for Polar Bimolecular Organic Reactions",
+	"J. Org. Chem.",
+	"2013",
+	"78, 1864-1873",
+	"https://doi.org/10.1021/jo301731v",
+	"",
+	"",	"",
+	"1,5",
+"Ekaterina V. Filippova, Leigh A. Weston, Misty L. Kuhn, Brett Geissler, Alexandra M. Gehring, Nicola Armoush, Chinessa T. Adkins, George Minasov, Ievgeniia Dubrovska, Ludmilla Shuvalova, James R. Winsor, Luke D. Lavis, Karla J. F. Satchell, Daniel P. Becker, Wayne F. Anderson, and R. Jeremy Johnson",
+	"Large Scale Structural Rearrangement of a Serine Hydrolase from <i>Francisella tularensis</i> Facilitates Catalysis",
+	"J. Biol. Chem.",
+	"2013",
+	"288, 10522-10535",
+	"https://doi.org/10.1074/jbc.m112.446625",
+	"Available Online",
+	"https://www.jbc.org/action/showPdf?pii=S0021-9258%2820%2967276-3",
+	"",
+	"7",
+"G. Tugcu, M. Turker Sacan*, M. Vracko, M. Novic, and N. Minovski",
+	"QSTR modelling of the acute toxicity of pharmaceuticals to fish",
+	"SAR QSAR Environ. Res.",
+	"2012",
+	"23(3-4), 297-310",
+	"https://doi.org/10.1080/1062936x.2012.657678",
+	"",
+	"",	"",
+	"1",
+	"Gerald Kagan, Weibin Li, Deyu Li, Russell Hopson, and Paul G. Williard*",
+	"Characterization of Dimeric Chiral Lithium Amide Structure Derived from <i>N</i>-isopropyl-<i>O</i>-triisopropylsilyl Valinol",
+	"J. Am. Chem. Soc.",
+	"2011",
+	"133(17), 6596-6602",
+	"https://doi.org/10.1021/ja109041z",
+	"",
+	"",	"",
+	"3,7",
+"Duane D. Miller,* Ranjani Siriwardane, and Thomas Simonyi",
+	"Theoretical and Experimental Analysis of Oxygen Separation from Air over Ni-Transition Metal Complexes",
+	"Energy Fuels",
+	"2011",
+	"25(10), 4261–4270",
+	"https://doi.org/10.1021/ef200779m",
+	"",
+	"",	"",
+	"1,5",
+"Helene Perrotin-Brunel*, Wim Buijs, Jaap van Spronsen, Maaike J.E. van Roosmalen, Cor J. Peters, Rob Verpoorte, and Geert-Jan Witkamp",
+	"Decarboxylation of Δ<sup>9</sup>-tetrahydrocannabinol: Kinetics and molecular modeling",
+	"J. Mol. Struct.",
+	"2011",
+	"987(1), 67-73",
+	"https://doi.org/10.1016/j.molstruc.2010.11.061",
+	"",
+	"",	"",
+	"1,4",
+"Prakash C. Joshi, Michael F. Aldersley, James P. Ferris",
+	"Homochiral Selectivity in RNA Synthesis: Montmorillonite-catalyzed Quaternary Reactions of D, L-Purine with D, L- Pyrimidine Nucleotides",	"Origins Life Evol. B",
+	"2011",
+	"41(3), 213-236",
+	"https://doi.org/10.1007/s11084-010-9222-1",
+	"Available Online",
+	"https://link.springer.com/content/pdf/10.1007/s11084-010-9222-1.pdf",	"",
+	"1,5",
+"N. Schultheiss, K. Lorimer, S. Wolf, and J. Desper",
+	"Attempted construction of minoxidil: carboxylic acid cocrystals; 7 salts and 1 cocrystal resulted",
+	"Cryst. Eng. Comm.",
+	"2010",
+	"12, 742-749",
+	"https://doi.org/10.1039/B910136E",
+	"",
+	"",	"",
+	"1,5",
+"Salvatore Profeta Jr.*, V.S. Senthil Kumar, Richard Austin, S. Stanley Young",
+	"Differential reactivity of thiophene-2-carboxylic and thiophene-3-carboxylic acids: Results from DFT and Hartree–Fock theory",	"J. Mol. Graph. Mod.",
+	"2010",
+	"28, 540-547",
+	"https://doi.org/10.1016/j.jmgm.2009.11.008",
+	"",
+	"",	"",
+	"1,5",
+"W.S. Ohlinger, P.E. Klunzinger, B.J. Deppmeier, W.J. Hehre*",
+	"Efficient Calculation of Heats of Formation",
+	"J. Phys. Chem. A",
+	"2009",
+	"113, 10, 2165-2175",
+	"https://doi.org/10.1021/jp810144q",
+	"",
+	"",	"Wavefunction Article",
+	"1,2",
+"Ning Shangguan, Warren J. Hehre, William S. Ohlinger, Mary Pat Beavers, and Madeleine M. Joullié*",
+	"The Total Synthesis of Roquefortine C and a Rationale for the Thermodynamic Stability of Isoroquefortine C over Roquefortine C",
+	"J. Am. Chem. Soc.",
+	"2008",
+	"1308, 19, 6281-6287",
+	"https://doi.org/10.1021/ja800067q",	"",
+	"",
+	"Includes Wavefunction Author(s)",
+	"1,3,7",
+
+];
+
+//==========================
+
+</script>
+<style>
+	* {
+            	margin: 0;
+            	padding: 0;
+            	box-sizing: border-box;
+        }
+
+        body {
+		font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            	background-color: black;
+            	min-height: 100vh;
+            	padding: 20px;
+        }
+
+        .container {
+            	max-width: 1200px;
+            	margin: 0 auto;
+            	background: white;
+            	border-radius: 5px;
+            	box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            	overflow: hidden;
+        }
+
+        header {
+            	background-color: white;
+            	padding: 30px;
+            	text-align: center;
+        }
+
+        h1 {
+            	color: black;
+            	margin-bottom: 20px;
+            	font-size: 2em;
+		font-weight: normal;
+        }
+
+	.citationBox {
+		text-align: center;
+		padding-top: 10px;
+		padding-bottom: 10px;
+		background-color: #f0f0f0;
+	}
+
+	.introToCitationString {
+		font-size: 110%;
+		margin-bottom: 6px;
+	}
+
+	.spartan {
+		font-family: verdana;
+		font-weight: bold;
+		font-style: italic;
+		text-shadow: 2px 1px #e0e0e0;
+		color: #b6193c;
+		padding-left: 5px;
+		padding-right: 3px;
+	}
+
+        .buttonContainer {
+            	display: flex;
+            	flex-wrap: wrap;
+            	gap: 10px;
+            	justify-content: center;
+        }
+
+        .subsetButton {
+            	padding: 5px 10px;
+            	border: 2px solid white;
+            	background-color: #404040;
+            	color: white;
+            	border-radius: 10px;
+            	cursor: pointer;
+            	font-size: 14px;
+            	font-weight: 600;
+            	transition: all 0.3s ease;
+            	backdrop-filter: blur(10px);
+        }
+
+        .subsetButton:hover {
+		color: yellow;
+            	box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .subsetButton.active {
+            	background: #b6193c;
+            	color: white;
+        }
+
+        .content {
+            	padding: 30px;
+        }
+
+        .numberBox {
+            	margin-bottom: 20px;
+            	padding: 0px 25px 5px 25px;
+            	display: flex;
+            	justify-content: space-between;
+            	align-items: center;
+        }
+
+        .numberInfo {
+            	font-size: 16px;
+            	color: #b6193c;
+        }
+
+        .articleGrid {
+		display: grid;
+            	grid-template-columns: repeat(auto-fill, minmax(375px, 1fr));
+            	gap: 15px;
+        }
+
+        .articleRecord {
+            	padding: 20px;
+            	background: white;
+            	border: 2px solid #e9ecef;
+            	border-radius: 8px;
+            	transition: all 0.3s ease;
+            	cursor: pointer;
+        }
+
+        .articleRecord:hover {
+            	border-color: #667eea;
+            	transform: translateY(-3px);
+            	box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+
+	.articleAuthors {
+		font-size: 90%;
+		color: #333;
+		margin-bottom: 8px;
+        }
+
+	.articleTitle {
+		font-family: courier new;
+		color: #333;
+		margin-bottom: 5px;
+        }
+
+	.articleJournal {
+		font-size: 90%;
+		color: #333;
+        }
+
+ 	.articleYear {
+		font-size: 90%;
+		font-weight: bold;
+		color: #333;
+		padding-left:3px;
+        }
+
+ 	.articlePages {
+		font-size: 90%;
+		color: #333;
+	}
+
+	.articleDOI {
+		font-size: 90%;
+	}
+
+	a.button {
+		font-size: 90%;
+    		padding: 1px 6px 3px;
+    		border: 1px outset #808080;
+    		border-radius: 3px;
+    		color: black;
+    		background-color: #f0f0f0;
+    		text-decoration: none;
+		margin-right: 10px;
+	}
+
+	a.button:hover {
+		background-color: yellow;
+	}
+
+	.articleComments {
+		font-size: 80%;
+		color: #b6193c;
+	}
+</style>
+</head>
+
+<body>
+<div class="container">
+	<header>
+            	<h1>Selected Research Articles Utilizing <span class="spartan">Spartan</span> Software</h1>
+            	<div class="buttonContainer" id="buttonContainer"></div>
+        </header>
+
+	<div class="citationBox">
+		<div class="introToCitationString"><script>document.write(introToCitationString);</script></div>
+		<script>document.write(citationString);</script>
+	</div>
+
+        <div class="content">
+		<div class="numberBox">
+                	<div class="numberInfo">
+                    		<strong id="activeFilter">ALL SUBJECTS</strong>
+                	</div>
+                	<div class="numberInfo">
+                    		<strong id="numberOfArticles"></strong> <strong>Articles</strong>
+                	</div>
+            	</div>
+
+            	<div class="articleGrid" id="articleGrid"></div>
+        </div>
+</div>
+
+<script>
+const items = [];
+
+for (let i = 1; i <= articles.length/10; i++) {
+	const currentSubjects = articles[(i-1)*10+9].split(",");
+	const itemSubjects = [];
+	for (j=0; j<currentSubjects.length; j++)
+		itemSubjects[j] = subjects[currentSubjects[j]-1];
+
+	items.push({
+ 		authors: articles[(i-1)*10],
+ 		title: articles[(i-1)*10+1],
+ 		journal: articles[(i-1)*10+2],
+ 		year: articles[(i-1)*10+3],
+ 		pages: articles[(i-1)*10+4],
+		doi: articles[(i-1)*10+5],
+		onlineLabel: articles[(i-1)*10+6],
+		onlineURL: articles[(i-1)*10+7],
+		comments: articles[(i-1)*10+8],
+		subjects: itemSubjects
+           });
+}
+
+function createSubjectSelector() {
+	const container = document.getElementById('buttonContainer');
+            
+	const allButtons = document.createElement('button');
+	allButtons.className = 'subsetButton active';
+	allButtons.textContent = 'ALL SUBJECTS';
+	allButtons.onclick = () => filterItems(null);
+	container.appendChild(allButtons);
+            
+	subjects.forEach(subject => {
+		const button = document.createElement('button');
+                button.className = 'subsetButton';
+                button.textContent = subject;
+                button.onclick = () => filterItems(subject);
+                container.appendChild(button);
+	});
+}
+
+function filterItems(subject) {
+	activeSubject = subject;
+	const buttons = document.querySelectorAll('.subsetButton');
+
+	buttons.forEach(button => {
+		if ((subject === null && button.textContent === 'ALL SUBJECTS') || (subject !== null && button.textContent === subject))
+			button.classList.add('active');
+                else
+			button.classList.remove('active');
+	});
+            
+	const filteredItems = subject === null ? items : items.filter(item => item.subjects.includes(subject));
+            
+	document.getElementById('numberOfArticles').textContent = filteredItems.length;
+	document.getElementById('activeFilter').textContent = subject || 'ALL SUBJECTS';
+            
+	displayArticles(filteredItems);
+}
+
+function displayArticles(articlesToDisplay) {
+	const grid = document.getElementById('articleGrid');
+	grid.innerHTML = '';
+            
+	articlesToDisplay.forEach(item => {
+		const record = document.createElement('div');
+                record.className = 'articleRecord';
+                
+                const authors = document.createElement('div');
+                authors.className = 'articleAuthors';
+                authors.textContent = item.authors;                
+                record.appendChild(authors);
+
+                const title = document.createElement('div');
+                title.className = 'articleTitle';
+                title.innerHTML = item.title;
+                record.appendChild(title);
+
+                const journal = document.createElement('span');
+                journal.className = 'articleJournal';
+                journal.textContent = item.journal;
+                record.appendChild(journal);
+
+                const year = document.createElement('span');
+                year.className = 'articleYear';
+                year.textContent = item.year;
+                record.appendChild(year);
+
+                const pages = document.createElement('span');
+                pages.className = 'articlePages';
+                pages.innerHTML = ",  " + item.pages + "<br>";
+                record.appendChild(pages);
+
+                const doi = document.createElement('a');
+                doi.className = 'articleDOI';
+                doi.href = item.doi;
+                doi.innerHTML = item.doi + "<p style='margin-bottom:8px'>";
+                record.appendChild(doi);
+
+		if (item.onlineURL != "") {
+               		var online = document.createElement('a');
+                	online.className = 'button';
+			online.href = item.onlineURL;
+                	online.innerHTML = item.onlineLabel;
+                	record.appendChild(online);
+		}
+
+		if (item.comments != "") {
+                	var comments = document.createElement('span');
+                	comments.className = 'articleComments';
+                	comments.textContent = "[" + item.comments + "]";
+                	record.appendChild(comments);
+		}
+
+                grid.appendChild(record);
+	});
+}
+
+createSubjectSelector();
+filterItems(null);
+
+</script>
+</body>
+</html>
